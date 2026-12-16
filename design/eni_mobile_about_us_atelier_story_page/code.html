@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ENIÉ | The Victoria Island Atelier</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#ffdad6",
+            "outline-variant": "#4e4637",
+            "surface-container": "#201f1f",
+            "on-error": "#690005",
+            "primary-container": "#c9a24b",
+            "tertiary": "#b1c5ff",
+            "on-secondary-container": "#d3ad9c",
+            "tertiary-fixed": "#dae2ff",
+            "primary": "#ebc166",
+            "on-background": "#e5e2e1",
+            "background": "#131313",
+            "on-tertiary": "#132e64",
+            "on-secondary": "#432b1e",
+            "tertiary-container": "#8fa6e4",
+            "on-secondary-fixed": "#2b160b",
+            "secondary": "#e5beac",
+            "surface-tint": "#ebc166",
+            "inverse-primary": "#795902",
+            "error-container": "#93000a",
+            "primary-fixed": "#ffdf9e",
+            "inverse-on-surface": "#313030",
+            "on-primary-fixed-variant": "#5b4300",
+            "surface-container-highest": "#353534",
+            "on-primary-fixed": "#261a00",
+            "on-secondary-fixed-variant": "#5c4133",
+            "surface": "#131313",
+            "surface-dim": "#131313",
+            "error": "#ffb4ab",
+            "inverse-surface": "#e5e2e1",
+            "primary-fixed-dim": "#ebc166",
+            "secondary-fixed-dim": "#e5beac",
+            "secondary-fixed": "#ffdbcb",
+            "surface-container-high": "#2a2a2a",
+            "on-tertiary-fixed-variant": "#2d457c",
+            "surface-bright": "#3a3939",
+            "secondary-container": "#5c4133",
+            "outline": "#9a8f7e",
+            "surface-container-lowest": "#0e0e0e",
+            "surface-variant": "#353534",
+            "on-tertiary-container": "#213a71",
+            "on-tertiary-fixed": "#001946",
+            "on-primary-container": "#4f3900",
+            "surface-container-low": "#1c1b1b",
+            "on-primary": "#402d00",
+            "on-surface": "#e5e2e1",
+            "tertiary-fixed-dim": "#b1c5ff",
+            "on-surface-variant": "#d1c5b2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin-mobile": "1.25rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "3rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Poppins"],
+            "body-md": ["Poppins"],
+            "display-lg-mobile": ["Barlow Condensed"],
+            "body-sm": ["Poppins"],
+            "label-lg": ["Poppins"],
+            "body-lg": ["Poppins"],
+            "headline-lg": ["Barlow Condensed"],
+            "label-sm": ["Poppins"],
+            "headline-lg-mobile": ["Barlow Condensed"],
+            "headline-sm": ["Barlow Condensed"],
+            "display-lg": ["Barlow Condensed"],
+            "headline-md": ["Barlow Condensed"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "26px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+            "display-lg": ["56px", { "lineHeight": "60px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "0.03em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container pb-24">
+<!-- Top Announcement Bar -->
+<div class="w-full bg-surface-container-lowest py-space-xs px-margin-mobile text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">
+      Complimentary Delivery Nationwide | 14-Day Returns
+    </p>
+</div>
+<!-- Mobile TopAppBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile py-space-sm bg-surface dark:bg-surface">
+<button aria-label="Go back" class="p-space-xs text-on-surface hover:text-primary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<div class="flex flex-col items-center text-center">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-widest text-on-surface dark:text-on-surface leading-none">
+        ENIÉ
+      </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest mt-0.5">
+        ELEGANT. MINIMAL. LUXURY.
+      </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Search" class="p-space-xs text-on-surface hover:text-primary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</button>
+<button aria-label="Shopping bag" class="p-space-xs text-on-surface hover:text-primary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+</button>
+</div>
+</header>
+<main class="w-full">
+<!-- Hero Section -->
+<section class="relative w-full min-h-[636px] flex flex-col justify-end overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover object-center" data-alt="An atmospheric editorial portrait inside a quiet luxury Nigerian menswear tailoring atelier in Lagos. Warm directional studio lighting illuminates a master tailor inspecting the crisp lapel of a dark charcoal wool kaftan on a dress form. Deep shadows, rich textures of linen and handwoven Aso-Oke, and a refined dark-mode aesthetic create a calm, architectural mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Aa6xV3Cy2MyKonUznwqrAX2FznBNj_5JX5I7MM5ddgqd7TD7A2cByAYUJeEf0M5lSJQyCyD7o4d91M3rXMSLKX2KnzgVLNTl1DxtmpOUDtJRGflFxcBqtREoVhmXMInHmSmFnHa6RkF0y8V_dkvI-HCgkjVTRYnQOonpt1EIXHnL15dhTJC8-37J5_MwSUkxx09c3C87pZ08jIVHR2KfFgWAOP-bPSzyaSo8vUk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/75 to-surface/20"></div>
+<div class="relative z-10 px-margin-mobile pb-space-xl pt-space-xl">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-space-sm">
+          THE VICTORIA ISLAND ATELIER
+        </p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface uppercase mb-space-md">
+          CRAFTED FOR QUIET LUXURY
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+          Tailored Nigerian menswear rooted in architectural precision and natural fibers.
+        </p>
+</div>
+</section>
+<!-- Brand Heritage Section -->
+<section class="px-margin-mobile py-space-xl">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden">
+<div class="relative h-64 w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Editorial still life photography of a minimalist tailoring table in Victoria Island, Lagos. Folded bolts of European flax linen, brass shears, and subtle gold-toned chalk rest on a dark timber surface. Soft, moody architectural lighting highlights the tactile weave of the fabrics against a deep charcoal background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM9TPqvUpfAO2YCxIozLry6YRqBJFtKohLB6tV0wfFz87QMFul0PkGSkm4Mw5qiiAxR1Ldit2aCvFpmOApFIsodjKl8ZTzmdfykrR-BZpc-uyFNO-QdEyXRrj-8O3eX6Kqli-j5KEfTy_lDPnjRPmOkpAF4kEiO82Ov6GGecUROEgF6PBWQIygw7o6I_rs0ges6rtFd95uLbii7_d-EuHeQYe3dsd6YjpIWWgKwnw"/>
+</div>
+<div class="p-space-lg">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-space-xs">
+            OUR HERITAGE
+          </p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase mb-space-md">
+            ROOTED IN LAGOS
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Founded in Victoria Island, ENIÉ was created for men who value restraint over excess. Every garment begins with disciplined patternmaking, balancing West African sartorial heritage with contemporary architectural lines.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            From our Lagos studio, we produce small-batch collections designed to move effortlessly between formal occasions and quiet everyday rituals.
+          </p>
+</div>
+</div>
+</section>
+<!-- Craftsmanship Pillars -->
+<section class="px-margin-mobile pb-space-xl">
+<div class="mb-space-lg">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-space-xs">
+          THE STANDARD
+        </p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase">
+          CRAFTSMANSHIP PILLARS
+        </h2>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Pillar 01 -->
+<article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-primary tracking-widest">
+              01 / NATURAL FIBERS
+            </span>
+<span class="material-symbols-outlined text-primary text-[20px]">texture</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Breathable European flax linen, fine merino wool, and handwoven Aso-Oke accents selected for the tropical climate.
+          </p>
+</article>
+<!-- Pillar 02 -->
+<article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-primary tracking-widest">
+              02 / ARCHITECTURAL TAILORING
+            </span>
+<span class="material-symbols-outlined text-primary text-[20px]">straighten</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Clean collar lines and fluid drape engineered in our Victoria Island studio for an effortless silhouette.
+          </p>
+</article>
+<!-- Pillar 03 -->
+<article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-primary tracking-widest">
+              03 / PRIVATE CONCIERGE
+            </span>
+<span class="material-symbols-outlined text-primary text-[20px]">support_agent</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Personalized sizing guidance and direct WhatsApp concierge service from initial measurement to final delivery.
+          </p>
+</article>
+</div>
+</section>
+<!-- Atelier Visit CTA Card -->
+<section class="px-margin-mobile pb-space-xl">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-lg">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-space-xs">
+          PRIVATE APPOINTMENTS
+        </p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase mb-space-md">
+          VISIT THE ATELIER
+        </h2>
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">location_on</span>
+<p class="font-body-md text-body-md text-on-surface">
+              14 Adeola Odeku Street, Victoria Island, Lagos
+            </p>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">schedule</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Mon to Sat, 10:00 AM to 7:00 PM
+            </p>
+</div>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-space-sm bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase rounded-full py-space-md px-space-lg hover:bg-primary active:scale-95 transition-all duration-200" href="#">
+<span>Book a Fitting on WhatsApp</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- Compact Mobile Footer -->
+<footer class="px-margin-mobile py-space-lg border-t border-outline-variant text-center">
+<p class="font-headline-sm text-headline-sm text-on-surface tracking-widest mb-space-xs">
+        ENIÉ
+      </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+        Victoria Island, Lagos · Crafted for Quiet Luxury
+      </p>
+<div class="flex items-center justify-center gap-space-md font-label-sm text-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Shipping</a>
+<span>·</span>
+<a class="hover:text-primary transition-colors" href="#">Returns</a>
+<span>·</span>
+<a class="hover:text-primary transition-colors" href="#">Concierge</a>
+</div>
+</footer>
+</main>
+<!-- Fixed BottomNavBar -->
+<nav aria-label="Primary navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter-mobile py-space-sm bg-surface-container-low dark:bg-surface-container-low">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-space-md py-space-xs active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">auto_stories</span>
+<span class="font-label-sm text-label-sm">Lookbook</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="font-label-sm text-label-sm">Account</span>
+</a>
+</nav>
+</body></html>

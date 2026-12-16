@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ENIÉ | The Collection</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#b1c5ff",
+            "on-background": "#e5e2e1",
+            "primary-container": "#c9a24b",
+            "secondary-fixed-dim": "#e5beac",
+            "outline-variant": "#4e4637",
+            "on-secondary-container": "#d3ad9c",
+            "on-secondary": "#432b1e",
+            "primary-fixed": "#ffdf9e",
+            "surface-bright": "#3a3939",
+            "error": "#ffb4ab",
+            "inverse-primary": "#795902",
+            "surface-tint": "#ebc166",
+            "surface-dim": "#131313",
+            "surface-container-lowest": "#0e0e0e",
+            "inverse-surface": "#e5e2e1",
+            "tertiary": "#b1c5ff",
+            "on-error-container": "#ffdad6",
+            "on-tertiary": "#132e64",
+            "on-tertiary-fixed": "#001946",
+            "on-tertiary-fixed-variant": "#2d457c",
+            "on-primary-fixed-variant": "#5b4300",
+            "tertiary-container": "#8fa6e4",
+            "on-surface": "#e5e2e1",
+            "outline": "#9a8f7e",
+            "on-secondary-fixed": "#2b160b",
+            "on-error": "#690005",
+            "background": "#131313",
+            "inverse-on-surface": "#313030",
+            "primary": "#ebc166",
+            "on-primary-container": "#4f3900",
+            "on-primary": "#402d00",
+            "surface-container-high": "#2a2a2a",
+            "secondary": "#e5beac",
+            "tertiary-fixed": "#dae2ff",
+            "surface-container-low": "#1c1b1b",
+            "surface-container-highest": "#353534",
+            "on-tertiary-container": "#213a71",
+            "on-surface-variant": "#d1c5b2",
+            "error-container": "#93000a",
+            "surface": "#131313",
+            "on-secondary-fixed-variant": "#5c4133",
+            "secondary-container": "#5c4133",
+            "on-primary-fixed": "#261a00",
+            "surface-variant": "#353534",
+            "primary-fixed-dim": "#ebc166",
+            "secondary-fixed": "#ffdbcb",
+            "surface-container": "#201f1f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "margin-mobile": "1.25rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter-mobile": "1rem",
+            "margin": "3rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Barlow Condensed"],
+            "display-lg": ["Barlow Condensed"],
+            "headline-md": ["Barlow Condensed"],
+            "body-sm": ["Poppins"],
+            "body-lg": ["Poppins"],
+            "headline-lg": ["Barlow Condensed"],
+            "headline-lg-mobile": ["Barlow Condensed"],
+            "label-sm": ["Poppins"],
+            "display-lg-mobile": ["Barlow Condensed"],
+            "title-md": ["Poppins"],
+            "body-md": ["Poppins"],
+            "label-lg": ["Poppins"]
+          },
+          "fontSize": {
+            "headline-sm": ["22px", { "lineHeight": "26px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+            "display-lg": ["56px", { "lineHeight": "60px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.06em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container pb-24">
+<!-- Announcement Bar -->
+<div class="bg-surface-container-lowest text-on-surface-variant text-center py-space-xs px-margin-mobile">
+<p class="font-label-sm text-label-sm tracking-wider">Complimentary Delivery Nationwide | 14-Day Returns</p>
+</div>
+<!-- TopAppBar (Mobile Sticky Header) -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile py-space-sm bg-surface dark:bg-surface">
+<div class="flex items-center w-16">
+<button aria-label="Go back" class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary active:scale-95 transition-all duration-200 p-space-xs" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+</div>
+<div class="flex flex-col items-center justify-center text-center">
+<a class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-widest text-on-surface dark:text-on-surface leading-none" href="#">ENIÉ</a>
+<span class="font-label-sm text-label-sm text-primary dark:text-primary tracking-widest mt-0.5">ELEGANT. MINIMAL. LUXURY.</span>
+</div>
+<div class="flex items-center justify-end gap-space-sm w-16">
+<button aria-label="Search" class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary active:scale-95 transition-all duration-200 p-space-xs" data-icon="search" type="button">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button aria-label="Shopping Bag" class="relative text-on-surface dark:text-on-surface hover:text-primary dark:hover:text-primary active:scale-95 transition-all duration-200 p-space-xs" data-icon="shopping_bag" type="button">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-0.5 -right-0.5 bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold rounded-full w-4 h-4 flex items-center justify-center leading-none" id="bag-count">2</span>
+</button>
+</div>
+</header>
+<main class="px-margin-mobile pt-space-lg">
+<!-- Collection Header -->
+<section class="mb-space-lg">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-wider">THE COLLECTION</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Tailored menswear crafted in Lagos.</p>
+</section>
+<!-- Horizontal Scrollable Category Filter Pills -->
+<section class="mb-space-md -mx-margin-mobile px-margin-mobile overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-space-sm w-max" id="category-pills">
+<button class="category-pill rounded-full px-space-md py-space-xs border border-primary-container bg-surface-container-low text-on-surface font-label-sm text-label-sm transition-all duration-200" data-category="all" type="button">All</button>
+<button class="category-pill rounded-full px-space-md py-space-xs border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary-container hover:text-on-surface font-label-sm text-label-sm transition-all duration-200" data-category="shirts" type="button">Tailored Shirts</button>
+<button class="category-pill rounded-full px-space-md py-space-xs border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary-container hover:text-on-surface font-label-sm text-label-sm transition-all duration-200" data-category="trousers" type="button">Trousers</button>
+<button class="category-pill rounded-full px-space-md py-space-xs border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary-container hover:text-on-surface font-label-sm text-label-sm transition-all duration-200" data-category="knitwear" type="button">Knitwear</button>
+<button class="category-pill rounded-full px-space-md py-space-xs border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary-container hover:text-on-surface font-label-sm text-label-sm transition-all duration-200" data-category="outerwear" type="button">Outerwear</button>
+</div>
+</section>
+<!-- Compact Filter & Sort Bar -->
+<section class="flex items-center justify-between py-space-sm border-y border-outline-variant mb-space-lg">
+<div class="flex items-center gap-space-md">
+<button class="flex items-center gap-space-xs text-on-surface hover:text-primary transition-colors font-label-sm text-label-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Filter</span>
+</button>
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" type="button">
+<span>Sort: Featured</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12 Pieces</span>
+</section>
+<!-- 2-Column Product Grid -->
+<section class="grid grid-cols-2 gap-gutter-mobile" id="product-grid">
+<!-- Product 1 -->
+<article class="product-card bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between" data-category="shirts">
+<div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover object-top" data-alt="Editorial menswear portrait of a Nigerian man wearing a crisp tailored off-white Lagos linen shirt with subtle structured collar, standing against a dark minimalist charcoal studio backdrop. Warm directional side lighting highlights the natural weave of the linen fabric. Quiet luxury aesthetic, deep shadows, refined and composed mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC83zNBh-AfACGjCCXFTaFTOod_WluLggCUq0kcgOwqX3zbIM1cvyAl_lnbp49nDLYBvqlqcvxpRN48EWTywJkHWI8gHcPY_s0EDQ3LtKPkwWxcTD0r_8RGx18XhjE5kgMkl3cyotLURt_e3dnA0j5BVtkpLE5xQxNDUo6ZDeJv2YtRZPvasf9MgfLGb9-bOC_ToVAqu2McRvUkXkV94HEeDuv6DGoXlebtFvauxyw"/>
+<span class="absolute top-space-sm left-space-sm bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold px-space-sm py-0.5 rounded-full">NEW</span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/80 border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Lagos Linen Tailored Shirt</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">₦65,000</p>
+</div>
+<button class="add-to-bag-btn w-full rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-space-sm px-space-md hover:bg-primary active:scale-95 transition-all duration-200" type="button">Add to Bag</button>
+</div>
+</article>
+<!-- Product 2 -->
+<article class="product-card bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between" data-category="trousers">
+<div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover object-center" data-alt="Editorial menswear portrait focusing on tailored charcoal pleated wool trousers with a sharp center crease, worn with minimalist leather loafers. Set in a dark, architectural Lagos studio with low-key warm lighting. High-contrast quiet luxury aesthetic, deep blacks and subtle gold-toned highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQOIxantntI7Hzypxm5hYODiMpybOyEiwQPyNXgnE-8xE-WxhKxxdAMkI0WGIC8eExqE24RKBdYKnp1khGGZ7wZ6S-4PprZd6iPJZTXo24slE1LweGXN8oSXcLJVpPYG9BnP_KoearSUOKI89yfT61dy4EvUDst3wsfR7mTVLLfl4OXZQyMo8joqgk47HN3mzMtc0VYXMdN1rnhkBQybpVvkBQSswt_yzVJaALgMY"/>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/80 border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Pleated Wool Trousers</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">₦75,000</p>
+</div>
+<button class="add-to-bag-btn w-full rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-space-sm px-space-md hover:bg-primary active:scale-95 transition-all duration-200" type="button">Add to Bag</button>
+</div>
+</article>
+<!-- Product 3 -->
+<article class="product-card bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between" data-category="knitwear">
+<div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover object-top" data-alt="Editorial menswear portrait of a stylish Black man wearing a fine-gauge espresso brown merino knit polo shirt with an open collar. Dark minimalist background with soft, warm studio lighting accentuating the rich knit texture. Quiet luxury aesthetic, calm and sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGa1dzZYVQNIUP1t4IVO9OQH9xHYCHTbagcAQtQvLBPMQisI3WikieVp0Rmu5NLMoHOqW0-QgEfeUoNlHUD1vIvNqgRYBFnJZaEK1_CbrRjUQwCOuiVmO3XxtljXdtGUJjtYp7XfW25yED-sREj92YJ5bJD2oJIVCmX_1bsnmkjl9-T0qrOv8aIvdJzG0SGWwibBuYcBkmvepmmx8Sy1nDLmWtvs25gPb_hXnwY4A"/>
+<span class="absolute top-space-sm left-space-sm bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold px-space-sm py-0.5 rounded-full">NEW</span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/80 border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Merino Knit Polo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">₦48,000</p>
+</div>
+<button class="add-to-bag-btn w-full rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-space-sm px-space-md hover:bg-primary active:scale-95 transition-all duration-200" type="button">Add to Bag</button>
+</div>
+</article>
+<!-- Product 4 -->
+<article class="product-card bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between" data-category="outerwear">
+<div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover object-top" data-alt="Editorial menswear portrait of a Nigerian gentleman in a structured sand-toned Victoria Island linen blazer layered over a black tee. Minimalist dark charcoal backdrop with warm golden-hour studio lighting. Quiet luxury Nigerian menswear aesthetic, sharp tailoring and composed elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM64LUfEEjLdBukeLE7T9oJKGJKNuvkI3xJicNMKiHL5MWZf-u5lctiwgRnkA3gOwhfuOqYh6Df3SudXCUSFqYxbfeCB7sHq9akwjyiHdWBodhNSqTMn558QaqFoAcItr_pCKHwu27U8QT5r97BCkb4c6oaAL6Kg_-z5Q3IMpBoJZS9sHmWkxnocbUGYNV0t2tkQtkcCwEkdx5RBUhVLK34ifYRAl5WCWVx8okWUI"/>
+<span class="absolute top-space-sm left-space-sm bg-surface-container-lowest/90 border border-primary-container text-primary font-label-sm text-label-sm font-semibold px-space-sm py-0.5 rounded-full">LIMITED</span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/80 border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Victoria Island Linen Blazer</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">₦145,000</p>
+</div>
+<button class="add-to-bag-btn w-full rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-space-sm px-space-md hover:bg-primary active:scale-95 transition-all duration-200" type="button">Add to Bag</button>
+</div>
+</article>
+<!-- Product 5 -->
+<article class="product-card bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between" data-category="outerwear">
+<div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover object-top" data-alt="Editorial menswear portrait of a man wearing a relaxed-fit obsidian black Eko silk-blend overshirt with concealed placket and matte buttons. Dark moody studio setting with subtle rim lighting revealing the lustrous drape of the silk blend. Quiet luxury aesthetic, refined minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDY4LDZlBeOvQ6CakC0nfSChlZBSQD-WVQZO10NHXGdmRKc5xRBjWZOkS2jjgFNqUnkdAogEbg5u7FE-TTfNj3F3LaM_UbvE4HmTm8_ksbdTGp7wJKFGBfAQZGJK5OBKeEFQqjw9P7WQ3r1fV5PLCgBDc2MXi9WBafPQlE4We_HbMP_YmnltKvi4Gfk4C8WJtPZt-fHNRLEb6O24gApZiPIZWjnaHn6pWBcCiZlx0"/>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/80 border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Eko Silk Blend Overshirt</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">₦82,000</p>
+</div>
+<button class="add-to-bag-btn w-full rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-space-sm px-space-md hover:bg-primary active:scale-95 transition-all duration-200" type="button">Add to Bag</button>
+</div>
+</article>
+<!-- Product 6 -->
+<article class="product-card bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between" data-category="trousers">
+<div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover object-center" data-alt="Editorial menswear portrait showcasing structured warm taupe cotton chinos with clean tailored lines and minimalist belt loops. Photographed in a dark-mode studio with soft directional lighting. Quiet luxury aesthetic, understated sophistication and crisp fabric texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRBYfCZyNtkpV0a2kMothaU1f9w7KSs-0abzU-PloZi7d8N9Q5dJ9lioaaPN6btXinOrjE-aHTlMC0XStBa-xxUIkenVpkIX9omKyYgisgQiJFLBuneBkdjyvKikz8yXkENkXZ4bwfzXKsEXLI3JPVWuzo_8y5QZnsJpaboEc7ZLIx7Rn_WCibkb30kHhVoMZf2deLEsk4R-KOOJ2tKUpESpmnNI2bSMvWoMtRaRo"/>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/80 border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Structured Cotton Chino</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">₦58,000</p>
+</div>
+<button class="add-to-bag-btn w-full rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-space-sm px-space-md hover:bg-primary active:scale-95 transition-all duration-200" type="button">Add to Bag</button>
+</div>
+</article>
+</section>
+<!-- Load More Pill Button -->
+<section class="mt-space-xl flex justify-center">
+<button class="rounded-full border border-outline-variant bg-transparent text-on-surface hover:border-primary-container hover:text-primary font-label-lg text-label-lg px-space-xl py-space-sm active:scale-95 transition-all duration-200" type="button">Load More</button>
+</section>
+<!-- Compact Mobile ENIÉ Footer -->
+<footer class="mt-space-xl pt-space-lg pb-space-lg border-t border-outline-variant text-center">
+<p class="font-headline-sm text-headline-sm tracking-widest text-on-surface">ENIÉ</p>
+<p class="font-label-sm text-label-sm text-primary tracking-widest mt-space-xs">ELEGANT. MINIMAL. LUXURY.</p>
+<div class="flex justify-center gap-space-md mt-space-md font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Shipping</a>
+<a class="hover:text-primary transition-colors" href="#">Returns</a>
+<a class="hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<p class="font-body-sm text-body-sm text-outline mt-space-md">© 2025 ENIÉ Lagos. All rights reserved.</p>
+</footer>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter-mobile py-space-sm bg-surface-container-low dark:bg-surface-container-low">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" data-icon="home" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-space-md py-space-xs active:scale-95 transition-all duration-200" data-icon="storefront" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-sm text-label-sm mt-0.5">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" data-icon="auto_stories" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-sm text-label-sm mt-0.5">Lookbook</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" data-icon="person" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">Account</span>
+</a>
+</nav>
+<script>
+    // Category Filter Pills
+    const categoryPills = document.querySelectorAll('.category-pill');
+    const productCards = document.querySelectorAll('.product-card');
+
+    categoryPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        categoryPills.forEach(p => {
+          p.classList.remove('border-primary-container', 'text-on-surface');
+          p.classList.add('border-outline-variant', 'text-on-surface-variant');
+        });
+        pill.classList.remove('border-outline-variant', 'text-on-surface-variant');
+        pill.classList.add('border-primary-container', 'text-on-surface');
+
+        const selected = pill.getAttribute('data-category');
+        productCards.forEach(card => {
+          if (selected === 'all' || card.getAttribute('data-category') === selected) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Wishlist Toggle
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isFilled = icon.style.fontVariationSettings === "'FILL' 1";
+        icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+        btn.classList.toggle('text-primary', !isFilled);
+        btn.classList.toggle('text-on-surface', isFilled);
+      });
+    });
+
+    // Add to Bag Counter
+    let bagCount = 2;
+    const bagBadge = document.getElementById('bag-count');
+    document.querySelectorAll('.add-to-bag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        bagCount += 1;
+        bagBadge.textContent = bagCount;
+        const originalText = btn.textContent;
+        btn.textContent = 'Added';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 1000);
+      });
+    });
+  </script>
+</body></html>

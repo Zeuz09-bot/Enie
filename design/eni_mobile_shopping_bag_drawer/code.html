@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ENIÉ | Your Bag</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#795902",
+            "on-tertiary": "#132e64",
+            "on-secondary-fixed-variant": "#5c4133",
+            "surface-variant": "#353534",
+            "tertiary-fixed-dim": "#b1c5ff",
+            "outline-variant": "#4e4637",
+            "on-secondary-container": "#d3ad9c",
+            "secondary": "#e5beac",
+            "on-primary-container": "#4f3900",
+            "surface-container-high": "#2a2a2a",
+            "outline": "#9a8f7e",
+            "primary-fixed-dim": "#ebc166",
+            "tertiary-container": "#8fa6e4",
+            "surface-bright": "#3a3939",
+            "primary-fixed": "#ffdf9e",
+            "primary": "#ebc166",
+            "on-surface-variant": "#d1c5b2",
+            "error-container": "#93000a",
+            "surface-container-highest": "#353534",
+            "tertiary-fixed": "#dae2ff",
+            "on-tertiary-fixed-variant": "#2d457c",
+            "secondary-fixed": "#ffdbcb",
+            "surface-container-low": "#1c1b1b",
+            "on-primary": "#402d00",
+            "on-primary-fixed": "#261a00",
+            "on-secondary-fixed": "#2b160b",
+            "on-primary-fixed-variant": "#5b4300",
+            "surface-container": "#201f1f",
+            "on-secondary": "#432b1e",
+            "secondary-container": "#5c4133",
+            "secondary-fixed-dim": "#e5beac",
+            "primary-container": "#c9a24b",
+            "on-tertiary-container": "#213a71",
+            "on-tertiary-fixed": "#001946",
+            "error": "#ffb4ab",
+            "on-background": "#e5e2e1",
+            "surface-dim": "#131313",
+            "on-error-container": "#ffdad6",
+            "background": "#131313",
+            "surface": "#131313",
+            "inverse-on-surface": "#313030",
+            "on-surface": "#e5e2e1",
+            "on-error": "#690005",
+            "inverse-surface": "#e5e2e1",
+            "surface-tint": "#ebc166",
+            "surface-container-lowest": "#0e0e0e",
+            "tertiary": "#b1c5ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "margin-mobile": "1.25rem",
+            "margin": "3rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter-mobile": "1rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Poppins"],
+            "body-sm": ["Poppins"],
+            "headline-sm": ["Barlow Condensed"],
+            "headline-lg-mobile": ["Barlow Condensed"],
+            "title-md": ["Poppins"],
+            "body-lg": ["Poppins"],
+            "display-lg": ["Barlow Condensed"],
+            "headline-md": ["Barlow Condensed"],
+            "label-sm": ["Poppins"],
+            "display-lg-mobile": ["Barlow Condensed"],
+            "headline-lg": ["Barlow Condensed"],
+            "label-lg": ["Poppins"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "26px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "60px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.06em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex justify-end overflow-hidden">
+<!-- Backdrop Scrim for Slide-Over Context -->
+<div aria-hidden="true" class="fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-40"></div>
+<!-- Full-Height Slide-Over Cart Drawer -->
+<aside class="relative z-50 w-full max-w-md h-screen bg-surface-container-low border-l border-outline-variant/40 flex flex-col justify-between">
+<!-- Drawer Header -->
+<header class="px-margin-mobile pt-space-lg pb-space-md border-b border-outline-variant/30 flex items-center justify-between shrink-0">
+<div class="flex items-baseline gap-space-sm">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile tracking-wider text-on-surface" id="bag-header-title">YOUR BAG (2)</h1>
+</div>
+<button aria-label="Close bag" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</header>
+<!-- Free Shipping Progress Bar -->
+<section class="px-margin-mobile py-space-md bg-surface-container/60 border-b border-outline-variant/30 shrink-0">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[16px]">local_shipping</span>
+<p class="font-label-sm text-label-sm text-on-surface tracking-wide">Complimentary Nationwide Delivery Unlocked</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary">100%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full w-full bg-primary-container rounded-full transition-all duration-500"></div>
+</div>
+</section>
+<!-- Scrollable Cart Items List -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-margin-mobile py-space-lg space-y-space-lg" id="cart-items-container">
+<!-- Cart Item 1 -->
+<article class="cart-item flex gap-space-md pb-space-lg border-b border-outline-variant/30" data-price="65000" data-qty="1">
+<div class="w-24 h-32 rounded-lg overflow-hidden bg-surface-container shrink-0 border border-outline-variant/30">
+<img alt="Lagos Linen Tailored Shirt" class="w-full h-full object-cover object-center" data-alt="Editorial studio portrait of a tailored midnight navy Nigerian linen shirt on a dark charcoal mannequin, soft directional lighting, quiet luxury menswear aesthetic, crisp collar and matte buttons, minimal dark background matching #131313, refined shadows and subtle gold rim light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANZ-Jx-zhEp8MTchfhX8bc8eCb7ujLwPer6MbdFfVwhMc08dhgUs-3SdQJEx1c1cddg4U4N3efvjDryMVTIClrgNB85leF81FO12D8jwe5x9KgOfldSX0hKosta8z_8D5oAz5UwsaVF9co2n5UWmt2ZZ_wZYekVdt6YkRVVlE3E_p8NbGOrDluZVJUqRHU2Ud8qHpCSPyCnkJ1qIpjdzBK0HcqEyXdwz1dowS__9A"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-space-xs">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Lagos Linen Tailored Shirt</h2>
+<p class="item-price font-title-md text-title-md text-on-surface shrink-0">₦65,000</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Midnight Navy · Size M</p>
+</div>
+<div class="flex items-center justify-between mt-space-md">
+<!-- Quantity Stepper -->
+<div class="inline-flex items-center border border-outline-variant/60 rounded-full bg-surface-container px-space-xs py-space-xs">
+<button aria-label="Decrease quantity" class="qty-decrease w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="qty-value font-label-lg text-label-lg text-on-surface px-space-sm min-w-[24px] text-center">1</span>
+<button aria-label="Increase quantity" class="qty-increase w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<!-- Remove Link -->
+<button class="remove-item font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline underline-offset-4 decoration-outline-variant hover:decoration-primary transition-colors" type="button">
+              Remove
+            </button>
+</div>
+</div>
+</article>
+<!-- Cart Item 2 -->
+<article class="cart-item flex gap-space-md pb-space-lg border-b border-outline-variant/30" data-price="75000" data-qty="1">
+<div class="w-24 h-32 rounded-lg overflow-hidden bg-surface-container shrink-0 border border-outline-variant/30">
+<img alt="Pleated Wool Trousers" class="w-full h-full object-cover object-center" data-alt="Editorial studio photograph of tailored charcoal pleated wool trousers draped cleanly, quiet luxury Nigerian menswear, moody dark studio lighting against deep charcoal background #131313, fine wool texture visible, understated sophistication and crisp tailoring." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_BroLD1CEJMDtasYmMCiJecbfTHSQG4NXJB8vHXAg9_G3II7Xapk_cmC1EHNU3w7wCVJ2yT2XbTbpI-3vTfiRXvK-uEr1XywsJgTsMcCAp5qDJb_IMTu_tkfaAnUDJ_5QAHIRbRrctW_anvSxJtR6Qa356mMNx7DZk4Bnk3cmGm00_oCxb-bkj5TVi7VxC_SrhwWgiDUIM2MHgBgdwc3YwWrSZxGqY5H8WI4Lyq8"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-space-xs">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Pleated Wool Trousers</h2>
+<p class="item-price font-title-md text-title-md text-on-surface shrink-0">₦75,000</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Charcoal · Size 32</p>
+</div>
+<div class="flex items-center justify-between mt-space-md">
+<!-- Quantity Stepper -->
+<div class="inline-flex items-center border border-outline-variant/60 rounded-full bg-surface-container px-space-xs py-space-xs">
+<button aria-label="Decrease quantity" class="qty-decrease w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="qty-value font-label-lg text-label-lg text-on-surface px-space-sm min-w-[24px] text-center">1</span>
+<button aria-label="Increase quantity" class="qty-increase w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<!-- Remove Link -->
+<button class="remove-item font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline underline-offset-4 decoration-outline-variant hover:decoration-primary transition-colors" type="button">
+              Remove
+            </button>
+</div>
+</div>
+</article>
+</main>
+<!-- Pinned Bottom Summary & Actions -->
+<footer class="px-margin-mobile pt-space-md pb-space-lg bg-surface-container border-t border-outline-variant/40 shrink-0">
+<div class="space-y-space-sm mb-space-md">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Subtotal</span>
+<span class="font-title-md text-title-md text-on-surface" id="bag-subtotal">₦140,000</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Delivery</span>
+<span class="font-body-md text-body-md text-primary">Complimentary</span>
+</div>
+<div class="pt-space-sm border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Estimated Total</span>
+<span class="font-headline-sm text-headline-sm text-on-surface" id="bag-total">₦140,000</span>
+</div>
+</div>
+<!-- CTAs -->
+<div class="space-y-space-sm">
+<button class="w-full py-3.5 px-space-lg rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
+<svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+<path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.938 1.031-1.266.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"></path>
+</svg>
+<span>Order on WhatsApp</span>
+</button>
+<button class="w-full py-3.5 px-space-lg rounded-full bg-transparent border border-outline-variant text-on-surface font-label-lg text-label-lg hover:border-primary hover:text-primary transition-all duration-200 active:scale-[0.98]" type="button">
+          Continue Shopping
+        </button>
+</div>
+<!-- Trust Note -->
+<p class="mt-space-md text-center font-body-sm text-body-sm text-on-surface-variant">
+        Secure WhatsApp Concierge Checkout | 14-Day Easy Returns
+      </p>
+</footer>
+</aside>
+<script>
+    (function () {
+      const container = document.getElementById('cart-items-container');
+      const headerTitle = document.getElementById('bag-header-title');
+      const subtotalEl = document.getElementById('bag-subtotal');
+      const totalEl = document.getElementById('bag-total');
+
+      function formatNaira(amount) {
+        return '₦' + amount.toLocaleString('en-NG');
+      }
+
+      function updateBagSummary() {
+        const items = container.querySelectorAll('.cart-item');
+        let totalQty = 0;
+        let totalAmount = 0;
+
+        items.forEach((item) => {
+          const price = parseInt(item.getAttribute('data-price'), 10);
+          const qty = parseInt(item.getAttribute('data-qty'), 10);
+          totalQty += qty;
+          totalAmount += price * qty;
+        });
+
+        headerTitle.textContent = `YOUR BAG (${totalQty})`;
+        subtotalEl.textContent = formatNaira(totalAmount);
+        totalEl.textContent = formatNaira(totalAmount);
+      }
+
+      container.addEventListener('click', (e) => {
+        const decreaseBtn = e.target.closest('.qty-decrease');
+        const increaseBtn = e.target.closest('.qty-increase');
+        const removeBtn = e.target.closest('.remove-item');
+
+        if (decreaseBtn) {
+          const item = decreaseBtn.closest('.cart-item');
+          let qty = parseInt(item.getAttribute('data-qty'), 10);
+          if (qty > 1) {
+            qty -= 1;
+            item.setAttribute('data-qty', qty);
+            item.querySelector('.qty-value').textContent = qty;
+            updateBagSummary();
+          }
+        }
+
+        if (increaseBtn) {
+          const item = increaseBtn.closest('.cart-item');
+          let qty = parseInt(item.getAttribute('data-qty'), 10);
+          qty += 1;
+          item.setAttribute('data-qty', qty);
+          item.querySelector('.qty-value').textContent = qty;
+          updateBagSummary();
+        }
+
+        if (removeBtn) {
+          const item = removeBtn.closest('.cart-item');
+          item.remove();
+          updateBagSummary();
+        }
+      });
+    })();
+  </script>
+</body></html>

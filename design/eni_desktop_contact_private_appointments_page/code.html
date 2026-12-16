@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ENIÉ | Contact &amp; Private Appointments</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#201f1f",
+            "surface-container-lowest": "#0e0e0e",
+            "on-primary-fixed-variant": "#5b4300",
+            "secondary": "#e5beac",
+            "on-primary-fixed": "#261a00",
+            "surface-tint": "#ebc166",
+            "on-tertiary-fixed-variant": "#2d457c",
+            "surface-container-high": "#2a2a2a",
+            "tertiary-fixed-dim": "#b1c5ff",
+            "secondary-fixed": "#ffdbcb",
+            "on-error-container": "#ffdad6",
+            "outline-variant": "#4e4637",
+            "on-tertiary-fixed": "#001946",
+            "tertiary-container": "#8fa6e4",
+            "on-tertiary": "#132e64",
+            "outline": "#9a8f7e",
+            "on-secondary-fixed": "#2b160b",
+            "on-background": "#e5e2e1",
+            "inverse-surface": "#e5e2e1",
+            "on-secondary-fixed-variant": "#5c4133",
+            "error-container": "#93000a",
+            "on-surface": "#e5e2e1",
+            "primary-fixed-dim": "#ebc166",
+            "on-primary": "#402d00",
+            "primary-container": "#c9a24b",
+            "surface-container-low": "#1c1b1b",
+            "error": "#ffb4ab",
+            "on-surface-variant": "#d1c5b2",
+            "background": "#131313",
+            "on-secondary-container": "#d3ad9c",
+            "tertiary-fixed": "#dae2ff",
+            "surface-dim": "#131313",
+            "on-primary-container": "#4f3900",
+            "tertiary": "#b1c5ff",
+            "on-tertiary-container": "#213a71",
+            "surface-bright": "#3a3939",
+            "inverse-primary": "#795902",
+            "on-secondary": "#432b1e",
+            "secondary-container": "#5c4133",
+            "inverse-on-surface": "#313030",
+            "secondary-fixed-dim": "#e5beac",
+            "on-error": "#690005",
+            "primary": "#ebc166",
+            "primary-fixed": "#ffdf9e",
+            "surface-variant": "#353534",
+            "surface": "#131313",
+            "surface-container-highest": "#353534"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "space-xs": "0.25rem",
+            "margin-mobile": "1.25rem",
+            "margin": "3rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Barlow Condensed"],
+            "body-lg": ["Poppins"],
+            "headline-lg-mobile": ["Barlow Condensed"],
+            "headline-sm": ["Barlow Condensed"],
+            "label-lg": ["Poppins"],
+            "title-md": ["Poppins"],
+            "body-md": ["Poppins"],
+            "display-lg-mobile": ["Barlow Condensed"],
+            "headline-lg": ["Barlow Condensed"],
+            "label-sm": ["Poppins"],
+            "display-lg": ["Barlow Condensed"],
+            "body-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "26px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "display-lg": ["56px", { "lineHeight": "60px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- 1. Top Announcement Bar -->
+<div class="bg-surface-container-lowest text-on-surface-variant py-space-sm px-margin text-center">
+<p class="font-label-sm text-label-sm tracking-widest">
+      FREE SHIPPING ACROSS NIGERIA | EASY RETURNS | SECURE WHATSAPP CHECKOUT
+    </p>
+</div>
+<!-- 2. Sticky Desktop Header -->
+<header class="sticky top-0 z-50 bg-surface-container-low/95 backdrop-blur-md shadow-sm">
+<div class="max-w-7xl mx-auto px-margin py-space-md flex items-center justify-between">
+<!-- Left: Brand Wordmark -->
+<a class="font-headline-lg text-headline-lg font-bold tracking-widest text-on-surface hover:text-primary transition-colors duration-200" href="#">
+        ENIÉ
+      </a>
+<!-- Center: Desktop Navigation Links -->
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-space-xl">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Shop</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Collections</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Lookbook</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">About Us</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Journal</a>
+<a aria-current="page" class="font-label-lg text-label-lg text-primary-container font-bold transition-colors duration-200" href="#">Contact</a>
+</nav>
+<!-- Right: Utility Icons -->
+<div class="flex items-center gap-space-lg">
+<button aria-label="Search" class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button aria-label="Account" class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button aria-label="Shopping Bag" class="relative text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1.5 w-4 h-4 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm flex items-center justify-center">0</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-margin py-space-xl">
+<!-- 3. Page Header / Hero -->
+<section class="max-w-3xl mb-space-xl pb-space-lg border-b border-outline-variant/40">
+<p class="font-label-sm text-label-sm text-primary-container tracking-widest mb-space-sm">
+        VICTORIA ISLAND ATELIER
+      </p>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-wide mb-space-md">
+        CONTACT &amp; PRIVATE APPOINTMENTS
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+        Book a private fitting, request bespoke tailoring, or connect with our Lagos concierge.
+      </p>
+</section>
+<!-- 4. Main 2-Column Content Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column (7 cols): Book a Private Appointment Form Card -->
+<div class="lg:col-span-7 bg-surface-container-low border border-outline-variant rounded-xl p-space-xl">
+<div class="mb-space-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-wide mb-space-xs">
+            BOOK A PRIVATE APPOINTMENT
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Select your preferred service and time. Our master tailor and concierge team will confirm your session within two hours.
+          </p>
+</div>
+<form class="space-y-space-lg" id="appointmentForm">
+<!-- Full Name & Email -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-space-xs" for="fullName">
+                FULL NAME
+              </label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-space-md py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-0 focus:outline-none transition-colors duration-200" id="fullName" name="fullName" placeholder="e.g. Chidi Okonkwo" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-space-xs" for="email">
+                EMAIL ADDRESS
+              </label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-space-md py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-0 focus:outline-none transition-colors duration-200" id="email" name="email" placeholder="chidi@domain.com" required="" type="email"/>
+</div>
+</div>
+<!-- Phone / WhatsApp & Preferred Service -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-space-xs" for="phone">
+                PHONE / WHATSAPP NUMBER
+              </label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-space-md py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-0 focus:outline-none transition-colors duration-200" id="phone" name="phone" placeholder="+234 800 000 0000" required="" type="tel"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-space-xs" for="service">
+                PREFERRED SERVICE
+              </label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-space-md py-3 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 focus:outline-none transition-colors duration-200" id="service" name="service">
+<option value="Private Fitting">Private Fitting</option>
+<option value="Bespoke Tailoring">Bespoke Tailoring</option>
+<option value="Wardrobe Consultation">Wardrobe Consultation</option>
+<option value="Order Inquiry">Order Inquiry</option>
+</select>
+</div>
+</div>
+<!-- Preferred Date & Preferred Time -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-space-xs" for="date">
+                PREFERRED DATE
+              </label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-space-md py-3 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 focus:outline-none transition-colors duration-200" id="date" name="date" required="" type="date"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-space-xs" for="time">
+                PREFERRED TIME
+              </label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-space-md py-3 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 focus:outline-none transition-colors duration-200" id="time" name="time">
+<option value="10:00 AM">10:00 AM</option>
+<option value="11:30 AM">11:30 AM</option>
+<option value="1:00 PM">1:00 PM</option>
+<option value="3:00 PM">3:00 PM</option>
+<option value="4:30 PM">4:30 PM</option>
+<option value="6:00 PM">6:00 PM</option>
+</select>
+</div>
+</div>
+<!-- Message / Notes -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-space-xs" for="notes">
+              MESSAGE / NOTES
+            </label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-space-md py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-0 focus:outline-none transition-colors duration-200 resize-none" id="notes" name="notes" placeholder="Share garment preferences, occasion details, or specific measurements..." rows="4"></textarea>
+</div>
+<!-- Action Buttons -->
+<div class="pt-space-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md">
+<button class="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-space-xl py-3.5 hover:bg-primary transition-all duration-200 active:scale-[0.98] text-center" type="submit">
+              REQUEST APPOINTMENT
+            </button>
+<a class="border border-outline-variant text-on-surface font-label-lg text-label-lg rounded-full px-space-lg py-3.5 hover:border-primary-container hover:text-primary transition-all duration-200 active:scale-[0.98] text-center" href="https://wa.me/2348000000000" rel="noopener noreferrer" target="_blank">
+              CHAT ON WHATSAPP CONCIERGE
+            </a>
+</div>
+<!-- Inline Confirmation Feedback -->
+<div class="hidden rounded-lg bg-surface-container border border-primary-container/50 p-space-md text-on-surface" id="formConfirmation">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-primary-container mt-0.5">check_circle</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Appointment Request Received</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                  Thank you. Our Victoria Island concierge will confirm your private session shortly via email and WhatsApp.
+                </p>
+</div>
+</div>
+</div>
+</form>
+</div>
+<!-- Right Column (5 cols): Atelier Info, WhatsApp Concierge, Editorial Photo -->
+<div class="lg:col-span-5 space-y-gutter">
+<!-- a) THE ATELIER Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-wide mb-space-md">
+            THE ATELIER
+          </h2>
+<div class="space-y-space-md">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-primary-container text-xl mt-0.5">location_on</span>
+<div>
+<p class="font-label-sm text-label-sm text-outline">ADDRESS</p>
+<p class="font-body-md text-body-md text-on-surface">14 Adeola Odeku Street, Victoria Island, Lagos</p>
+</div>
+</div>
+<div class="flex items-start gap-space-md pt-space-sm border-t border-outline-variant/40">
+<span class="material-symbols-outlined text-primary-container text-xl mt-0.5">schedule</span>
+<div>
+<p class="font-label-sm text-label-sm text-outline">HOURS</p>
+<p class="font-body-md text-body-md text-on-surface">Monday to Saturday, 10:00 AM to 7:00 PM</p>
+</div>
+</div>
+<div class="flex items-start gap-space-md pt-space-sm border-t border-outline-variant/40">
+<span class="material-symbols-outlined text-primary-container text-xl mt-0.5">call</span>
+<div>
+<p class="font-label-sm text-label-sm text-outline">DIRECT PHONE</p>
+<p class="font-body-md text-body-md text-on-surface">+234 800 000 0000</p>
+</div>
+</div>
+<div class="flex items-start gap-space-md pt-space-sm border-t border-outline-variant/40">
+<span class="material-symbols-outlined text-primary-container text-xl mt-0.5">mail</span>
+<div>
+<p class="font-label-sm text-label-sm text-outline">EMAIL</p>
+<p class="font-body-md text-body-md text-on-surface">concierge@enie.ng</p>
+</div>
+</div>
+</div>
+</div>
+<!-- b) WHATSAPP CONCIERGE Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-wide">
+              WHATSAPP CONCIERGE
+            </h2>
+<span class="material-symbols-outlined text-primary-container">chat</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+            Connect directly with our client advisors for immediate sizing guidance, private fittings, and order support.
+          </p>
+<a class="inline-flex items-center justify-center w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-space-lg py-3 hover:bg-primary transition-all duration-200 active:scale-[0.98]" href="https://wa.me/2348000000000" rel="noopener noreferrer" target="_blank">
+            OPEN WHATSAPP
+          </a>
+</div>
+<!-- c) Atmospheric Architectural / Atelier Interior Photo Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden">
+<div class="aspect-[16/10] w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A serene, architectural luxury menswear atelier interior in Victoria Island Lagos, featuring dark charcoal plaster walls, warm recessed spotlighting, and minimalist brushed brass garment racks displaying tailored Nigerian agbada and linen suiting. The mood is calm, composed, and editorial, using a quiet luxury palette of deep obsidian blacks, warm cream textiles, and restrained gold accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBccgER2xtzFfgd8XUe58KaoO008t-YUsQ8m9R2qrMJ946zAMiTTq1MDHD2rraWQqG787y3Z8Lwd6H0OJzxQN5YRpTP5OAjwd7Vodq7P7bJ_XKQVg22Ol7kKw9I_ff8jPa2T2RJc6sQLY9oqJCzaGxItZBP3yOxh0PQsaYOqujmBY2HuzJ4kU-HoiQMAnOWBePTr5PI-DR_6maWbhEWkyXthiCIcpJ_4O42TstODXg"/>
+</div>
+<div class="p-space-md flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest">PRIVATE FITTING SUITE, LAGOS</span>
+<span class="font-label-sm text-label-sm text-primary-container">BY APPOINTMENT</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 5. Desktop Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/40 mt-space-xl">
+<div class="max-w-7xl mx-auto px-margin py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter pb-space-xl border-b border-outline-variant/40">
+<!-- Brand Column -->
+<div class="md:col-span-5 space-y-space-md">
+<a class="font-headline-lg text-headline-lg font-bold tracking-widest text-on-surface" href="#">
+            ENIÉ
+          </a>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+            Quiet luxury Nigerian menswear crafted with architectural precision, heritage textiles, and understated sophistication.
+          </p>
+</div>
+<!-- Link Column 1: Shop -->
+<div class="md:col-span-2 space-y-space-sm">
+<h3 class="font-label-sm text-label-sm text-primary-container tracking-widest mb-space-md">SHOP</h3>
+<ul class="space-y-space-sm">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Tailored Suiting</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Kaftans &amp; Agbada</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Accessories</a></li>
+</ul>
+</div>
+<!-- Link Column 2: The Atelier -->
+<div class="md:col-span-2 space-y-space-sm">
+<h3 class="font-label-sm text-label-sm text-primary-container tracking-widest mb-space-md">THE ATELIER</h3>
+<ul class="space-y-space-sm">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Lookbook</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Bespoke Service</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Journal</a></li>
+</ul>
+</div>
+<!-- Link Column 3: Client Care -->
+<div class="md:col-span-3 space-y-space-sm">
+<h3 class="font-label-sm text-label-sm text-primary-container tracking-widest mb-space-md">CLIENT CARE</h3>
+<ul class="space-y-space-sm">
+<li><a class="font-body-sm text-body-sm text-primary-container" href="#">Contact &amp; Appointments</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping &amp; Returns</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Sizing Guide</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">WhatsApp Concierge</a></li>
+</ul>
+</div>
+</div>
+<!-- Copyright Bar -->
+<div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<p class="font-body-sm text-body-sm text-outline">
+          © 2025 ENIÉ Atelier Lagos. All rights reserved.
+        </p>
+<div class="flex items-center gap-space-lg">
+<a class="font-body-sm text-body-sm text-outline hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-outline hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.getElementById('appointmentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const confirmation = document.getElementById('formConfirmation');
+      confirmation.classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body></html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ENIÉ | Elegant. Minimal. Luxury.</title>
+<!-- Google Fonts: Barlow Condensed & Poppins -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for ENIÉ Brand Palette and Typography -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'enie-black': '#0A0A0A',
+            'enie-surface': '#121212',
+            'enie-card': '#161616',
+            'enie-gold': '#C9A24B',
+            'enie-brown': '#3B2418',
+            'enie-cream': '#F4EFE6',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+<!-- Custom Typography & Subtle Luxury Accents -->
+<style data-purpose="typography-and-accents">
+    body {
+      background-color: #0A0A0A;
+      color: #F4EFE6;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .font-display-upper {
+      font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body class="bg-enie-black text-enie-cream antialiased selection:bg-enie-gold selection:text-enie-black">
+<!-- BEGIN: TopAnnouncementBar -->
+<div class="bg-[#050505] border-b border-white/10 text-xs text-enie-cream/80 py-2.5 px-4 sm:px-8">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+<!-- Shipping and Checkout Highlights -->
+<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+<span class="flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5 text-enie-gold" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+          Free Shipping Across Nigeria
+        </span>
+<span class="text-white/20 hidden sm:inline">|</span>
+<span>Easy Returns</span>
+<span class="text-white/20 hidden sm:inline">|</span>
+<span>Secure WhatsApp Checkout</span>
+</div>
+<!-- Social Media Links -->
+<div class="flex items-center gap-3">
+<span class="text-enie-cream/60 hidden md:inline">Follow Us:</span>
+<a aria-label="Instagram" class="hover:text-enie-gold transition-colors" href="#">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm5.25-2.5a1 1 0 110 2 1 1 0 010-2z"></path>
+</svg>
+</a>
+<a aria-label="X (Twitter)" class="hover:text-enie-gold transition-colors" href="#">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+</svg>
+</a>
+<a aria-label="WhatsApp" class="hover:text-enie-gold transition-colors" href="#">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.266-.297.594-.375.797-.375.203 0 .391.016.563.016.188 0 .422-.063.656.5.25.594.844 2.063.922 2.219.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.938 1.016-1.25.203-.313.422-.266.703-.156.281.094 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+<!-- END: TopAnnouncementBar -->
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 bg-enie-black/95 backdrop-blur-md border-b border-white/10">
+<div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+<!-- Brand Logo & Tagline -->
+<a class="flex flex-col group" data-purpose="brand-logo" href="#">
+<span class="font-display-upper text-3xl font-extrabold tracking-[0.18em] text-enie-cream group-hover:text-enie-gold transition-colors leading-none">
+          ENIÉ
+        </span>
+<span class="text-[10px] tracking-[0.2em] uppercase text-enie-gold/90 mt-1">
+          Elegant. Minimal. Luxury.
+        </span>
+</a>
+<!-- Centered Navigation Links -->
+<nav class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide">
+<a class="text-enie-gold border-b border-enie-gold pb-1" href="#">Home</a>
+<a class="text-enie-cream/80 hover:text-enie-gold transition-colors" href="#latest-drops">Shop</a>
+<a class="text-enie-cream/80 hover:text-enie-gold transition-colors" href="#categories">Collections</a>
+<a class="text-enie-cream/80 hover:text-enie-gold transition-colors" href="#about">About Us</a>
+<a class="text-enie-cream/80 hover:text-enie-gold transition-colors" href="#journal">Journal</a>
+<a class="text-enie-cream/80 hover:text-enie-gold transition-colors" href="#contact">Contact</a>
+</nav>
+<!-- Utility Icons: Search, Account, Shopping Bag -->
+<div class="flex items-center gap-5">
+<button aria-label="Search" class="text-enie-cream/80 hover:text-enie-gold transition-colors" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24">
+<path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Account" class="text-enie-cream/80 hover:text-enie-gold transition-colors" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24">
+<path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Shopping Bag" class="relative text-enie-cream/80 hover:text-enie-gold transition-colors" id="bag-button" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24">
+<path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="absolute -top-2 -right-2 bg-enie-gold text-enie-black text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center" id="bag-count">
+            0
+          </span>
+</button>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative bg-enie-black overflow-hidden border-b border-white/10">
+<div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+<!-- Left Column: Headline, Subline, CTA -->
+<div class="lg:col-span-6 z-10 space-y-6">
+<p class="text-xs tracking-[0.28em] uppercase text-enie-gold font-medium">
+            Lagos Menswear Atelier
+          </p>
+<h1 class="font-display-upper text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.95] text-enie-cream">
+            Quiet Luxury.<br/>
+<span class="text-enie-gold">Tailored For Now.</span>
+</h1>
+<p class="text-enie-cream/75 text-base sm:text-lg max-w-md leading-relaxed font-light">
+            Refined silhouettes crafted in breathable fabrics for the modern Nigerian gentleman. Effortless presence from boardroom to evening.
+          </p>
+<div class="pt-2 flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-2.5 bg-enie-gold text-enie-black font-medium text-sm px-7 py-3.5 rounded-full hover:bg-enie-cream transition-colors" href="#latest-drops">
+              Explore Collection
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</div>
+</div>
+<!-- Right Column: Model Photo over Subtle Gold/Warm Brown Accent Circle -->
+<div class="lg:col-span-6 relative flex items-center justify-center">
+<!-- Subtle Warm Brown & Gold Accent Circle -->
+<div aria-hidden="true" class="absolute w-72 h-72 sm:w-96 sm:h-96 lg:w-[440px] lg:h-[440px] rounded-full bg-gradient-to-br from-enie-gold/25 via-enie-brown/60 to-enie-black border border-enie-gold/20"></div>
+<!-- Menswear Model Portrait -->
+<div class="relative z-10 w-full max-w-md overflow-hidden rounded-2xl">
+<img alt="ENIÉ tailored menswear collection model" class="w-full h-[420px] sm:h-[500px] object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuq345AseE1WkjUf_ZaApCxh9yrHGFRU2wt9-TgZR8Va1D8Vv4O8P7Z9l7-iSIsrFa8QQdOy6-dDXO8HdacRpNujRp2sN3RVPvkg9rpURVHYXzGsdQd0RXk5iUPkeAK1CNvGiDpAnXNHj_1X10SuDitnlJAOmL22Tpea6baCYh0hfYVVEjIVZH0h3zP-mJUg6xcjY1nx-G1ovualvsbEf4t7Et7TRIhwqIBpBU-_I"/>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: TrustStrip -->
+<section class="bg-[#0F0F0F] border-b border-white/10 py-6 px-4 sm:px-8">
+<div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Trust Item 1 -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-enie-brown/40 border border-enie-gold/30 flex items-center justify-center shrink-0 text-enie-gold">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24">
+<path d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-medium text-enie-cream">Free Shipping</h3>
+<p class="text-xs text-enie-cream/60">Across Nigeria</p>
+</div>
+</div>
+<!-- Trust Item 2 -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-enie-brown/40 border border-enie-gold/30 flex items-center justify-center shrink-0 text-enie-gold">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24">
+<path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-medium text-enie-cream">Secure &amp; Safe</h3>
+<p class="text-xs text-enie-cream/60">Payments</p>
+</div>
+</div>
+<!-- Trust Item 3 -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-enie-brown/40 border border-enie-gold/30 flex items-center justify-center shrink-0 text-enie-gold">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24">
+<path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-medium text-enie-cream">14-Day</h3>
+<p class="text-xs text-enie-cream/60">Easy Returns</p>
+</div>
+</div>
+<!-- Trust Item 4 -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-enie-brown/40 border border-enie-gold/30 flex items-center justify-center shrink-0 text-enie-gold">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24">
+<path d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-medium text-enie-cream">24/7</h3>
+<p class="text-xs text-enie-cream/60">WhatsApp Concierge</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TrustStrip -->
+<!-- BEGIN: ShopByCategory -->
+<section class="py-16 px-4 sm:px-8 max-w-7xl mx-auto" id="categories">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+<div>
+<h2 class="font-display-upper text-3xl sm:text-4xl font-bold text-enie-cream">
+            Shop by Category
+          </h2>
+<p class="text-sm text-enie-cream/60 mt-1">
+            Curated menswear essentials for every occasion
+          </p>
+</div>
+<a class="inline-flex items-center gap-2 text-xs font-medium text-enie-cream/90 border border-white/20 px-5 py-2.5 rounded-full hover:border-enie-gold hover:text-enie-gold transition-colors self-start sm:self-auto" href="#latest-drops">
+          View All Categories
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</div>
+<!-- Six Rounded Menswear Category Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+<!-- Category 1 -->
+<a class="group relative rounded-2xl overflow-hidden bg-enie-card aspect-[4/5] border border-white/10" href="#latest-drops">
+<img alt="Tailored Shirts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSn0BcFpY4Sq4muevSc-dReZceDEJUs_G0jOU90VIimfrNhWOx-DXpMxnAiZbEVwSO08jG-psEkp3BgWNqusABsKd24qh_eDJ-pK5Q4gWc_VCt0SUTLLE0ThOdVeafTYPGBs71A2elDZuChShzSJTLo3utygLXVIN5EM8wh40ni0w03MyK-Ci1yiGO_w_FoX8sqO2hU-oEXUGPYKNaapJQb4hMrhFuY9c7WUGUhrE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-enie-black/90 via-enie-black/30 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<h3 class="text-sm font-medium text-enie-cream">Tailored Shirts</h3>
+<span class="text-xs text-enie-gold inline-flex items-center gap-1 mt-0.5">
+              Shop Now
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+</a>
+<!-- Category 2 -->
+<a class="group relative rounded-2xl overflow-hidden bg-enie-card aspect-[4/5] border border-white/10" href="#latest-drops">
+<img alt="Kaftans &amp; Tunics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA30Mb7nJ3nePApoFsEmuPbWo8NzPMLB4dGKCVjVV-z97LnyogOgBxs_WHttS8uAb4UOMPGIsk0LxAPvnyxccbQIWJrjsq0NRu-ZzfOlWwDBx94gqssp1qUar_YIRm1hwzrlFnZzvBxpYpwUyrQp1xJbXUzQ00468_0Mf-W-s4dC11i4NftguHRTU0cPjkZtEr27-BLpRnkXCOXBVp0IQsuM4vyDhrMq2zXG5PV5AU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-enie-black/90 via-enie-black/30 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<h3 class="text-sm font-medium text-enie-cream">Kaftans &amp; Tunics</h3>
+<span class="text-xs text-enie-gold inline-flex items-center gap-1 mt-0.5">
+              Shop Now
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+</a>
+<!-- Category 3 -->
+<a class="group relative rounded-2xl overflow-hidden bg-enie-card aspect-[4/5] border border-white/10" href="#latest-drops">
+<img alt="Polo Shirts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFgd5PMGiB79M92X0EkRxc5WecUuM58xpj3YBOfT50R99pxDOdQ8uHrPYjaBXogBCxKrwFsDgZBCfhazLNvZsP9e74wYdnh5iOY7R0uvjIk7o2inkfsAETIctUe4W3SWNtC7EA7Z4dg7QePj480AwC9666YY73GCwU_kfHOvvb6H1t-Y_D_3eMy2IjCkyqsEoBPPZK6T60S1oC3Eldt18DRt-gWKSa8dF-NyAacbw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-enie-black/90 via-enie-black/30 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<h3 class="text-sm font-medium text-enie-cream">Polo Shirts</h3>
+<span class="text-xs text-enie-gold inline-flex items-center gap-1 mt-0.5">
+              Shop Now
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+</a>
+<!-- Category 4 -->
+<a class="group relative rounded-2xl overflow-hidden bg-enie-card aspect-[4/5] border border-white/10" href="#latest-drops">
+<img alt="Trousers &amp; Chinos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVDstJLSSTNC5rV76FtfAFmHcRSsSXYvz-64xOmGD4uLQls3ou_CCyg9LNetAXyoMTqiF4w5e5zxP1iEh2CjNalA_n4BVwtxkeZj-0vARyBCzP8PWlx9sZ5Nz6mErTJvo3UH9HV6lruO8r6I-OuYNB-bZbbsoWVPjgFuQvv5oYFHWQz2OCb1JDbrQPteaoX2zRP4ULjJ7zBGRf_P8mI12i0vQF2n1aK3zHw8-RqGs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-enie-black/90 via-enie-black/30 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<h3 class="text-sm font-medium text-enie-cream">Trousers &amp; Chinos</h3>
+<span class="text-xs text-enie-gold inline-flex items-center gap-1 mt-0.5">
+              Shop Now
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+</a>
+<!-- Category 5 -->
+<a class="group relative rounded-2xl overflow-hidden bg-enie-card aspect-[4/5] border border-white/10" href="#latest-drops">
+<img alt="Outerwear" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGLX0q6dF40adDeMkS6yNK6RDgGULv09zvVj6ciSxXnwHntuhDlHeh85unXIobwwEwJ81l3PtamcAD_J7gM_v00Zqk9JARVV0vzCkI_EeiJSB-g7UnGJHLP_k8iRCJ3IhTeAKBDkPIiMmfXppYPi8TgiBqzUgioy4v5yGdDjXi5-Ot4Ej10rGgit6-ATFs1T2wzC9An5FlRle262UUCn2MsK7r3ZTQIq7aQGMGB-w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-enie-black/90 via-enie-black/30 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<h3 class="text-sm font-medium text-enie-cream">Outerwear</h3>
+<span class="text-xs text-enie-gold inline-flex items-center gap-1 mt-0.5">
+              Shop Now
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+</a>
+<!-- Category 6 -->
+<a class="group relative rounded-2xl overflow-hidden bg-enie-card aspect-[4/5] border border-white/10" href="#latest-drops">
+<img alt="Accessories" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUSuE3GtFZKftoNtcqm1sMa2FmS-SsGncsWp34CiOphTEURU43sbOjg_42-XPWUYuoB-jDLEI2ye5_zjIOYTNxbJ8GXLbrCkK3K2jkTkvcRyCTu2HMm0PPXvIimzAx1BRdTghucTgTTaUraG3V9AfCko3fbK0tTFMdCq99qD8R3xZXV79ISMrd9jv5nLe3WVSk-tKf2KFgEjcyadcXd1Am1h-uWBSnU6H1vLH7lAw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-enie-black/90 via-enie-black/30 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<h3 class="text-sm font-medium text-enie-cream">Accessories</h3>
+<span class="text-xs text-enie-gold inline-flex items-center gap-1 mt-0.5">
+              Shop Now
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+</a>
+</div>
+</section>
+<!-- END: ShopByCategory -->
+<!-- BEGIN: LatestDrops -->
+<section class="py-16 px-4 sm:px-8 max-w-7xl mx-auto border-t border-white/10" id="latest-drops">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+<div>
+<h2 class="font-display-upper text-3xl sm:text-4xl font-bold text-enie-cream">
+            Latest Drops
+          </h2>
+<p class="text-sm text-enie-cream/60 mt-1">
+            Signature pieces from our newest Lagos capsule
+          </p>
+</div>
+<a class="inline-flex items-center gap-2 text-xs font-medium text-enie-cream/90 border border-white/20 px-5 py-2.5 rounded-full hover:border-enie-gold hover:text-enie-gold transition-colors self-start sm:self-auto" href="#">
+          View All Products
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</div>
+<!-- Product Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<article class="bg-enie-card rounded-2xl overflow-hidden border border-white/10 flex flex-col">
+<div class="relative aspect-[4/5] bg-[#1C1C1C]">
+<img alt="Lagos Linen Tailored Shirt" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGTqbN17FgdfyCA_QqyK-Y15VqbTKU7kPYGZ-H5VLlPJfiQ46YLQ3kTOpEYKHwEYitGpkLTp2NjmbPMJbSle7btzDnFr6hlOqDmjXCxjxy2FTMwId7pnhRCaEws9OHOD5679YNAj4FQox0Co2_jd7UXACJ3KWq3X7azRQ9yL2p5yxYKYvsOOuat44RSYbGBXdIruL3WJ54GvDQmLrGyon2KECsv0oaORXg5PV4tRM"/>
+<span class="absolute top-3 left-3 bg-enie-gold text-enie-black text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+              New
+            </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-enie-black/70 text-enie-cream/80 hover:text-enie-gold flex items-center justify-center transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="text-base font-medium text-enie-cream">Lagos Linen Tailored Shirt</h3>
+<p class="text-enie-gold font-semibold text-sm mt-1">₦65,000</p>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<button class="add-to-bag-btn w-full bg-enie-gold text-enie-black text-xs font-semibold py-2.5 rounded-full hover:bg-enie-cream transition-colors" type="button">
+                Add to Bag
+              </button>
+<a class="w-full text-center border border-white/20 text-enie-cream text-xs font-medium py-2.5 rounded-full hover:border-enie-gold hover:text-enie-gold transition-colors" href="https://wa.me/2348000000000?text=Hello%20ENIE%2C%20I%20would%20like%20to%20order%20the%20Lagos%20Linen%20Tailored%20Shirt." rel="noopener noreferrer" target="_blank">
+                Order on WhatsApp
+              </a>
+</div>
+</div>
+</article>
+<!-- Product Card 2 -->
+<article class="bg-enie-card rounded-2xl overflow-hidden border border-white/10 flex flex-col">
+<div class="relative aspect-[4/5] bg-[#1C1C1C]">
+<img alt="Abuja Senator Kaftan Set" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGdoSosc5H9_QKyNdHsDqsKjQuhWb_YCgJ6W24qT4gXqorH_KRLF7jsCl7Qcm09zyDPuN6CztmXqs7FsfDaFLH4UlakZi3c0RZJP-y24csL6GDDrJrubWPLbR5jJL-YYzeGD48DNVrslTKo07-mZt8bk5EviBR3wdT6bsknJtMHs8HR5dJYq-1um3vGIlf9vQVxu8F_JW1w0Z3gcrNvrDoakgOV_cFLrSwQJW6u1E"/>
+<span class="absolute top-3 left-3 bg-enie-gold text-enie-black text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+              New
+            </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-enie-black/70 text-enie-cream/80 hover:text-enie-gold flex items-center justify-center transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="text-base font-medium text-enie-cream">Abuja Senator Kaftan Set</h3>
+<p class="text-enie-gold font-semibold text-sm mt-1">₦120,000</p>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<button class="add-to-bag-btn w-full bg-enie-gold text-enie-black text-xs font-semibold py-2.5 rounded-full hover:bg-enie-cream transition-colors" type="button">
+                Add to Bag
+              </button>
+<a class="w-full text-center border border-white/20 text-enie-cream text-xs font-medium py-2.5 rounded-full hover:border-enie-gold hover:text-enie-gold transition-colors" href="https://wa.me/2348000000000?text=Hello%20ENIE%2C%20I%20would%20like%20to%20order%20the%20Abuja%20Senator%20Kaftan%20Set." rel="noopener noreferrer" target="_blank">
+                Order on WhatsApp
+              </a>
+</div>
+</div>
+</article>
+<!-- Product Card 3 -->
+<article class="bg-enie-card rounded-2xl overflow-hidden border border-white/10 flex flex-col">
+<div class="relative aspect-[4/5] bg-[#1C1C1C]">
+<img alt="Merino Knit Polo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlFcrl-5_NND9Jabjj_p_bl3B9bpdqdHcY31DZRBlbl_khIme5RrSEV62ZnFjmjCvrdSze-8paysr_NCLqvaIHBkFHuvunUSP4EJj0ZtlKfQkT7DQyMf-6xCRRuBwemE2bVLHQ1Mxy_1cp22vBCXvbdRCU9C2CyE_a4-HQkJ7VgUDx0dLKSq2eqYIJZJCja1VYDrLK6UsZbhkNxZfKTimRCP_wGr1C8fc_IQAHivg"/>
+<span class="absolute top-3 left-3 bg-enie-brown text-enie-cream text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-enie-gold/30">
+              Sale
+            </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-enie-black/70 text-enie-cream/80 hover:text-enie-gold flex items-center justify-center transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="text-base font-medium text-enie-cream">Merino Knit Polo</h3>
+<div class="flex items-center gap-2 mt-1">
+<p class="text-enie-gold font-semibold text-sm">₦48,000</p>
+<span class="text-xs text-enie-cream/40 line-through">₦58,000</span>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<button class="add-to-bag-btn w-full bg-enie-gold text-enie-black text-xs font-semibold py-2.5 rounded-full hover:bg-enie-cream transition-colors" type="button">
+                Add to Bag
+              </button>
+<a class="w-full text-center border border-white/20 text-enie-cream text-xs font-medium py-2.5 rounded-full hover:border-enie-gold hover:text-enie-gold transition-colors" href="https://wa.me/2348000000000?text=Hello%20ENIE%2C%20I%20would%20like%20to%20order%20the%20Merino%20Knit%20Polo." rel="noopener noreferrer" target="_blank">
+                Order on WhatsApp
+              </a>
+</div>
+</div>
+</article>
+<!-- Product Card 4 -->
+<article class="bg-enie-card rounded-2xl overflow-hidden border border-white/10 flex flex-col">
+<div class="relative aspect-[4/5] bg-[#1C1C1C]">
+<img alt="Pleated Wool Trousers" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCacRDaLa8Hzh1hub2cBXpt4zzdNdsDPOxDJV6n8-HM_QqHByA1Jgw1iRONn0sWS8aeD7GPPnXmxwGt026kK8hkIHMTahuyBm9Zs1WCv7kWu3kQdhI5-3zMj5hkUYzKHHvDzu_t_72jml3tzeKxNVACO-Q373LoHylD2RAu8Q9eu0z_nPwo_d8jO5ahqFNbt2iqO17WhLYwdCz8f0SGbDO3BGpDxuJkVsoLpYGWLOU"/>
+<span class="absolute top-3 left-3 bg-enie-gold text-enie-black text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+              New
+            </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-enie-black/70 text-enie-cream/80 hover:text-enie-gold flex items-center justify-center transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="text-base font-medium text-enie-cream">Pleated Wool Trousers</h3>
+<p class="text-enie-gold font-semibold text-sm mt-1">₦75,000</p>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<button class="add-to-bag-btn w-full bg-enie-gold text-enie-black text-xs font-semibold py-2.5 rounded-full hover:bg-enie-cream transition-colors" type="button">
+                Add to Bag
+              </button>
+<a class="w-full text-center border border-white/20 text-enie-cream text-xs font-medium py-2.5 rounded-full hover:border-enie-gold hover:text-enie-gold transition-colors" href="https://wa.me/2348000000000?text=Hello%20ENIE%2C%20I%20would%20like%20to%20order%20the%20Pleated%20Wool%20Trousers." rel="noopener noreferrer" target="_blank">
+                Order on WhatsApp
+              </a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- END: LatestDrops -->
+</main>
+<!-- BEGIN: Footer -->
+<footer class="bg-[#050505] border-t border-white/10 py-10 px-4 sm:px-8 mt-8" id="contact">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-enie-cream/60">
+<div class="flex items-center gap-3">
+<span class="font-display-upper text-lg font-bold tracking-[0.18em] text-enie-cream">ENIÉ</span>
+<span>Elegant. Minimal. Luxury.</span>
+</div>
+<p>Victoria Island, Lagos, Nigeria. All rights reserved.</p>
+</div>
+</footer>
+<!-- END: Footer -->
+<!-- Interactive Bag Counter & Wishlist Toggle -->
+<script data-purpose="storefront-interactions">
+    document.addEventListener('DOMContentLoaded', () => {
+      const bagCountEl = document.getElementById('bag-count');
+      let bagCount = 0;
+
+      document.querySelectorAll('.add-to-bag-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          bagCount += 1;
+          bagCountEl.textContent = bagCount;
+          const originalText = btn.textContent;
+          btn.textContent = 'Added to Bag';
+          setTimeout(() => {
+            btn.textContent = originalText;
+          }, 1200);
+        });
+      });
+
+      document.querySelectorAll('.wishlist-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const svg = btn.querySelector('svg');
+          const isSaved = btn.classList.toggle('text-enie-gold');
+          svg.setAttribute('fill', isSaved ? 'currentColor' : 'none');
+        });
+      });
+    });
+  </script>
+</body></html>

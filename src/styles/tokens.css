@@ -1,0 +1,16 @@
+:root {
+  --bg-canvas: #0b0b0b;
+  --bg-surface: #141414;
+  --bg-card-light: #f2f2f2;
+  --border-subtle: #262626;
+  --border-announcement: #222222;
+  --text-primary: #ffffff;
+  --text-muted: #b3b3b3;
+  --text-on-light: #0b0b0b;
+  --text-muted-on-light: #525252;
+  --accent: #f5b700;
+  --accent-hover: #ffc933;
+  --badge-new: #248a32;
+  --badge-sale: #d32f2f;
+  --scrim: rgba(11, 11, 11, 0.78);
+}
