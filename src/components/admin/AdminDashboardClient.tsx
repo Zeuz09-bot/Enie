@@ -2,7 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LogOut, Package, ShoppingCart, MessageSquare } from "lucide-react";
+import {
+  ImagePlus,
+  LogOut,
+  MessageSquare,
+  Package,
+  Pencil,
+  Plus,
+  ShoppingCart,
+  Trash2,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export interface AdminOrderRow {
@@ -21,20 +30,34 @@ export interface AdminOrderRow {
   }>;
 }
 
+export interface AdminProductImageRow {
+  id: string;
+  url: string;
+  alt_text: string;
+  sort_order: number;
+}
+
+export interface AdminProductVariantRow {
+  id: string;
+  size: string;
+  color_name: string;
+  sku: string;
+  stock_qty: number;
+}
+
 export interface AdminProductRow {
   id: string;
   name: string;
   slug: string;
-  gender: string;
+  description: string;
+  gender: "men" | "women" | "unisex";
+  category_id: string | null;
   price_ngn: number;
-  status: string;
-  product_variants: Array<{
-    id: string;
-    size: string;
-    color_name: string;
-    sku: string;
-    stock_qty: number;
-  }>;
+  compare_at_price_ngn: number | null;
+  badge: "new" | "sale" | "limited" | null;
+  status: "draft" | "active" | "archived";
+  product_variants: AdminProductVariantRow[];
+  product_images: AdminProductImageRow[];
 }
 
 export interface AdminInquiryRow {
@@ -62,6 +85,8 @@ const ORDER_STATUSES = [
   "cancelled",
 ] as const;
 
+const SIZES = ["XS", "S", "M", "L", "XL", "XXL"] as const;
+
 export function AdminDashboardClient({
   orders: initialOrders,
   products: initialProducts,
@@ -75,13 +100,33 @@ export function AdminDashboardClient({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
 
-  // New Product Form
+  // Create Product Form
   const [newName, setNewName] = useState("");
   const [newSlug, setNewSlug] = useState("");
   const [newGender, setNewGender] = useState<"men" | "women" | "unisex">("unisex");
   const [newCategoryId, setNewCategoryId] = useState(categories[0]?.id ?? "");
   const [newPrice, setNewPrice] = useState("25000");
   const [newStock, setNewStock] = useState("10");
+
+  // Edit Product state
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
+  const [editName, setEditName] = useState("");
+  const [editPrice, setEditPrice] = useState("");
+  const [editComparePrice, setEditComparePrice] = useState("");
+  const [editGender, setEditGender] = useState<"men" | "women" | "unisex">("unisex");
+  const [editBadge, setEditBadge] = useState<string>("");
+  const [editStatus, setEditStatus] = useState<"draft" | "active" | "archived">("active");
+  const [editDescription, setEditDescription] = useState("");
+
+  // Add Variant state per product
+  const [addingVariantProductId, setAddingVariantProductId] = useState<string | null>(null);
+  const [varSize, setVarSize] = useState<string>("M");
+  const [varColorName, setVarColorName] = useState("Obsidian Black");
+  const [varColorHex, setVarColorHex] = useState("#0B0B0B");
+  const [varStock, setVarStock] = useState("10");
+
+  // Add Image URL fallback per product
+  const [imageUrlInput, setImageUrlInput] = useState<Record<string, string>>({});
 
   const handleSignOut = async () => {
     const supabase = createClient();
@@ -154,11 +199,204 @@ export function AdminDashboardClient({
     if (res.ok) {
       setNewName("");
       setNewSlug("");
-      setFeedback("Product created.");
+      setFeedback("Product created. Reloading list...");
       router.refresh();
     } else {
       const data = await res.json();
       setFeedback(data.error || "Could not create product.");
+    }
+    setBusyId(null);
+  };
+
+  const startEditProduct = (product: AdminProductRow) => {
+    setEditingProductId(product.id);
+    setEditName(product.name);
+    setEditPrice(String(product.price_ngn));
+    setEditComparePrice(product.compare_at_price_ngn ? String(product.compare_at_price_ngn) : "");
+    setEditGender(product.gender);
+    setEditBadge(product.badge || "");
+    setEditStatus(product.status);
+    setEditDescription(product.description || "");
+  };
+
+  const handleSaveProduct = async (productId: string) => {
+    setBusyId(productId);
+    setFeedback(null);
+
+    const payload = {
+      name: editName,
+      price_ngn: Number(editPrice) || 0,
+      compare_at_price_ngn: editComparePrice ? Number(editComparePrice) : null,
+      gender: editGender,
+      badge: editBadge ? (editBadge as "new" | "sale" | "limited") : null,
+      status: editStatus,
+      description: editDescription,
+    };
+
+    const res = await fetch(`/api/admin/products/${productId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (res.ok) {
+      setProducts((prev) =>
+        prev.map((p) => (p.id === productId ? { ...p, ...payload } : p))
+      );
+      setEditingProductId(null);
+      setFeedback("Product updated.");
+      router.refresh();
+    } else {
+      const data = await res.json();
+      setFeedback(data.error || "Failed to update product.");
+    }
+    setBusyId(null);
+  };
+
+  const handleDeleteProduct = async (product: AdminProductRow) => {
+    if (!window.confirm(`Delete "${product.name}" and all its variants and images?`)) {
+      return;
+    }
+    setBusyId(product.id);
+    setFeedback(null);
+
+    const res = await fetch(`/api/admin/products/${product.id}`, {
+      method: "DELETE",
+    });
+
+    if (res.ok) {
+      setProducts((prev) => prev.filter((p) => p.id !== product.id));
+      setFeedback(`Deleted "${product.name}".`);
+      router.refresh();
+    } else {
+      const data = await res.json();
+      setFeedback(data.error || "Could not delete product.");
+    }
+    setBusyId(null);
+  };
+
+  const handleUploadImageFile = async (productId: string, file: File) => {
+    setBusyId(`img-${productId}`);
+    setFeedback(null);
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetch(`/api/admin/products/${productId}/images`, {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await res.json();
+    if (res.ok && data.image) {
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.id === productId
+            ? { ...p, product_images: [...(p.product_images ?? []), data.image] }
+            : p
+        )
+      );
+      setFeedback("Image uploaded.");
+    } else {
+      setFeedback(data.error || "Image upload failed.");
+    }
+    setBusyId(null);
+  };
+
+  const handleAddImageUrl = async (productId: string) => {
+    const url = (imageUrlInput[productId] || "").trim();
+    if (!url) return;
+    setBusyId(`img-${productId}`);
+    setFeedback(null);
+
+    const res = await fetch(`/api/admin/products/${productId}/images`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url }),
+    });
+
+    const data = await res.json();
+    if (res.ok && data.image) {
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.id === productId
+            ? { ...p, product_images: [...(p.product_images ?? []), data.image] }
+            : p
+        )
+      );
+      setImageUrlInput((prev) => ({ ...prev, [productId]: "" }));
+      setFeedback("Image added.");
+    } else {
+      setFeedback(data.error || "Could not add image URL.");
+    }
+    setBusyId(null);
+  };
+
+  const handleDeleteImage = async (productId: string, imageId: string) => {
+    setBusyId(imageId);
+    setFeedback(null);
+    const res = await fetch(`/api/admin/images/${imageId}`, { method: "DELETE" });
+    if (res.ok) {
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.id === productId
+            ? { ...p, product_images: p.product_images.filter((i) => i.id !== imageId) }
+            : p
+        )
+      );
+      setFeedback("Image deleted.");
+    } else {
+      setFeedback("Could not delete image.");
+    }
+    setBusyId(null);
+  };
+
+  const handleAddVariant = async (productId: string) => {
+    setBusyId(`var-${productId}`);
+    setFeedback(null);
+    const res = await fetch(`/api/admin/products/${productId}/variants`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        size: varSize,
+        color_name: varColorName,
+        color_hex: varColorHex,
+        stock_qty: Number(varStock) || 0,
+      }),
+    });
+
+    const data = await res.json();
+    if (res.ok && data.variant) {
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.id === productId
+            ? { ...p, product_variants: [...p.product_variants, data.variant] }
+            : p
+        )
+      );
+      setAddingVariantProductId(null);
+      setFeedback("Variant added.");
+    } else {
+      setFeedback(data.error || "Could not add variant.");
+    }
+    setBusyId(null);
+  };
+
+  const handleDeleteVariant = async (productId: string, variantId: string) => {
+    setBusyId(variantId);
+    setFeedback(null);
+    const res = await fetch(`/api/admin/variants/${variantId}`, { method: "DELETE" });
+    if (res.ok) {
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.id === productId
+            ? { ...p, product_variants: p.product_variants.filter((v) => v.id !== variantId) }
+            : p
+        )
+      );
+      setFeedback("Variant removed.");
+    } else {
+      setFeedback("Could not remove variant.");
     }
     setBusyId(null);
   };
@@ -288,13 +526,14 @@ export function AdminDashboardClient({
       {/* Inventory Tab */}
       {tab === "inventory" && (
         <div className="mt-6 space-y-6">
+          {/* Add New Product Form */}
           <form
             onSubmit={handleCreateProduct}
             className="grid grid-cols-1 gap-3 rounded-card border border-border bg-surface p-5 md:grid-cols-6"
           >
             <input
               required
-              placeholder="Product name"
+              placeholder="New product name"
               value={newName}
               onChange={(e) => {
                 setNewName(e.target.value);
@@ -360,47 +599,305 @@ export function AdminDashboardClient({
             </div>
           </form>
 
-          <div className="space-y-4">
-            {products.map((product) => (
-              <div key={product.id} className="rounded-card border border-border bg-surface p-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-sm font-bold text-ink">{product.name}</h3>
-                    <p className="text-xs text-muted">
-                      {product.gender.toUpperCase()} | &#8358;
-                      {product.price_ngn.toLocaleString("en-NG")} | {product.status}
-                    </p>
-                  </div>
-                </div>
+          {/* Product List */}
+          <div className="space-y-5">
+            {products.map((product) => {
+              const images = [...(product.product_images ?? [])].sort(
+                (a, b) => a.sort_order - b.sort_order
+              );
+              const isEditing = editingProductId === product.id;
 
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {product.product_variants.map((v) => (
-                    <div
-                      key={v.id}
-                      className="flex items-center justify-between rounded-[8px] border border-border bg-canvas px-3 py-2 text-xs"
-                    >
-                      <span>
-                        {v.size} ({v.color_name})
-                      </span>
+              return (
+                <div key={product.id} className="rounded-card border border-border bg-surface p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-base font-bold text-ink">{product.name}</h3>
+                      <p className="text-xs text-muted">
+                        {product.gender.toUpperCase()} | &#8358;
+                        {product.price_ngn.toLocaleString("en-NG")} | Status: {product.status}
+                        {product.badge ? ` | Badge: ${product.badge.toUpperCase()}` : ""}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          isEditing ? setEditingProductId(null) : startEditProduct(product)
+                        }
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-canvas px-3 text-xs text-ink hover:border-accent"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                        <span>{isEditing ? "Cancel" : "Edit"}</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busyId === product.id}
+                        onClick={() => handleDeleteProduct(product)}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-badge-sale/50 bg-canvas px-3 text-xs text-badge-sale hover:bg-badge-sale/15"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Inline Edit Product Form */}
+                  {isEditing && (
+                    <div className="mt-4 grid grid-cols-1 gap-3 rounded-[8px] border border-border bg-canvas p-4 sm:grid-cols-3">
+                      <input
+                        value={editName}
+                        onChange={(e) => setEditName(e.target.value)}
+                        placeholder="Product name"
+                        className="h-9 rounded border border-border bg-surface px-3 text-xs text-ink"
+                      />
                       <input
                         type="number"
                         min={0}
-                        aria-label={`Stock for ${product.name} ${v.size}`}
-                        defaultValue={v.stock_qty}
-                        disabled={busyId === v.id}
-                        onBlur={(e) => {
-                          const val = Number(e.target.value);
-                          if (!Number.isNaN(val) && val !== v.stock_qty) {
-                            handleStockChange(v.id, val);
-                          }
-                        }}
-                        className="h-7 w-14 rounded border border-border bg-surface px-1.5 text-center text-xs text-ink"
+                        value={editPrice}
+                        onChange={(e) => setEditPrice(e.target.value)}
+                        placeholder="Price (NGN)"
+                        className="h-9 rounded border border-border bg-surface px-3 text-xs text-ink"
                       />
+                      <input
+                        type="number"
+                        min={0}
+                        value={editComparePrice}
+                        onChange={(e) => setEditComparePrice(e.target.value)}
+                        placeholder="Old price (optional)"
+                        className="h-9 rounded border border-border bg-surface px-3 text-xs text-ink"
+                      />
+                      <select
+                        value={editGender}
+                        onChange={(e) => setEditGender(e.target.value as "men" | "women" | "unisex")}
+                        className="h-9 rounded border border-border bg-surface px-3 text-xs text-ink"
+                      >
+                        <option value="men">Men</option>
+                        <option value="women">Women</option>
+                        <option value="unisex">Unisex</option>
+                      </select>
+                      <select
+                        value={editBadge}
+                        onChange={(e) => setEditBadge(e.target.value)}
+                        className="h-9 rounded border border-border bg-surface px-3 text-xs text-ink"
+                      >
+                        <option value="">No badge</option>
+                        <option value="new">New</option>
+                        <option value="sale">Sale</option>
+                        <option value="limited">Limited</option>
+                      </select>
+                      <select
+                        value={editStatus}
+                        onChange={(e) => setEditStatus(e.target.value as "draft" | "active" | "archived")}
+                        className="h-9 rounded border border-border bg-surface px-3 text-xs text-ink"
+                      >
+                        <option value="active">Active</option>
+                        <option value="draft">Draft</option>
+                        <option value="archived">Archived</option>
+                      </select>
+                      <textarea
+                        rows={2}
+                        value={editDescription}
+                        onChange={(e) => setEditDescription(e.target.value)}
+                        placeholder="Description"
+                        className="rounded border border-border bg-surface p-2 text-xs text-ink sm:col-span-2"
+                      />
+                      <button
+                        type="button"
+                        disabled={busyId === product.id}
+                        onClick={() => handleSaveProduct(product.id)}
+                        className="h-9 self-end rounded-full bg-accent px-4 text-xs font-semibold text-ink-dark hover:bg-accent-hover"
+                      >
+                        Save Changes
+                      </button>
                     </div>
-                  ))}
+                  )}
+
+                  {/* Product Images (Max 5) */}
+                  <div className="mt-4 border-t border-border pt-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+                        Product Images ({images.length} / 5)
+                      </span>
+                      {images.length < 5 && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-accent px-3 text-[11px] font-semibold text-ink-dark hover:bg-accent-hover">
+                            <ImagePlus className="h-3.5 w-3.5" />
+                            <span>Upload Photo</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              disabled={busyId === `img-${product.id}`}
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) handleUploadImageFile(product.id, file);
+                                e.target.value = "";
+                              }}
+                            />
+                          </label>
+                          <div className="flex items-center gap-1">
+                            <input
+                              type="url"
+                              placeholder="or paste image URL..."
+                              value={imageUrlInput[product.id] || ""}
+                              onChange={(e) =>
+                                setImageUrlInput((prev) => ({
+                                  ...prev,
+                                  [product.id]: e.target.value,
+                                }))
+                              }
+                              className="h-8 w-44 rounded-[8px] border border-border bg-canvas px-2.5 text-[11px] text-ink"
+                            />
+                            <button
+                              type="button"
+                              disabled={busyId === `img-${product.id}`}
+                              onClick={() => handleAddImageUrl(product.id)}
+                              className="h-8 rounded-full border border-border bg-canvas px-3 text-[11px] font-semibold text-ink hover:border-accent"
+                            >
+                              Add URL
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {images.length === 0 ? (
+                      <p className="mt-2 text-xs text-muted">
+                        No images uploaded yet (showing placeholder on storefront).
+                      </p>
+                    ) : (
+                      <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+                        {images.map((img) => (
+                          <div
+                            key={img.id}
+                            className="group relative aspect-[4/5] overflow-hidden rounded-[8px] border border-border bg-canvas"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={img.url}
+                              alt={img.alt_text || product.name}
+                              className="h-full w-full object-cover"
+                            />
+                            <button
+                              type="button"
+                              aria-label="Delete image"
+                              disabled={busyId === img.id}
+                              onClick={() => handleDeleteImage(product.id, img.id)}
+                              className="absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-black/80 text-white hover:bg-badge-sale"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Variants & Stock */}
+                  <div className="mt-4 border-t border-border pt-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+                        Sizes &amp; Stock
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setAddingVariantProductId(
+                            addingVariantProductId === product.id ? null : product.id
+                          )
+                        }
+                        className="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-canvas px-3 text-[11px] font-semibold text-ink hover:border-accent"
+                      >
+                        <Plus className="h-3 w-3" />
+                        <span>Add Size / Color</span>
+                      </button>
+                    </div>
+
+                    {addingVariantProductId === product.id && (
+                      <div className="mt-2 flex flex-wrap items-center gap-2 rounded-[8px] border border-border bg-canvas p-3">
+                        <select
+                          value={varSize}
+                          onChange={(e) => setVarSize(e.target.value)}
+                          className="h-8 rounded border border-border bg-surface px-2 text-xs text-ink"
+                        >
+                          {SIZES.map((s) => (
+                            <option key={s} value={s}>
+                              {s}
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          value={varColorName}
+                          onChange={(e) => setVarColorName(e.target.value)}
+                          placeholder="Color name"
+                          className="h-8 w-32 rounded border border-border bg-surface px-2 text-xs text-ink"
+                        />
+                        <input
+                          type="color"
+                          value={varColorHex}
+                          onChange={(e) => setVarColorHex(e.target.value)}
+                          className="h-8 w-10 rounded border border-border bg-surface p-0.5"
+                        />
+                        <input
+                          type="number"
+                          min={0}
+                          value={varStock}
+                          onChange={(e) => setVarStock(e.target.value)}
+                          placeholder="Stock"
+                          className="h-8 w-20 rounded border border-border bg-surface px-2 text-xs text-ink"
+                        />
+                        <button
+                          type="button"
+                          disabled={busyId === `var-${product.id}`}
+                          onClick={() => handleAddVariant(product.id)}
+                          className="h-8 rounded-full bg-accent px-4 text-xs font-semibold text-ink-dark hover:bg-accent-hover"
+                        >
+                          Save Variant
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                      {product.product_variants.map((v) => (
+                        <div
+                          key={v.id}
+                          className="flex items-center justify-between gap-2 rounded-[8px] border border-border bg-canvas px-3 py-2 text-xs"
+                        >
+                          <span className="truncate">
+                            {v.size} ({v.color_name})
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="number"
+                              min={0}
+                              aria-label={`Stock for ${product.name} ${v.size}`}
+                              defaultValue={v.stock_qty}
+                              disabled={busyId === v.id}
+                              onBlur={(e) => {
+                                const val = Number(e.target.value);
+                                if (!Number.isNaN(val) && val !== v.stock_qty) {
+                                  handleStockChange(v.id, val);
+                                }
+                              }}
+                              className="h-7 w-14 rounded border border-border bg-surface px-1.5 text-center text-xs text-ink"
+                            />
+                            <button
+                              type="button"
+                              aria-label={`Delete variant ${v.size}`}
+                              disabled={busyId === v.id}
+                              onClick={() => handleDeleteVariant(product.id, v.id)}
+                              className="flex h-7 w-7 items-center justify-center text-muted hover:text-badge-sale"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}

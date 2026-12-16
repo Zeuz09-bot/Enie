@@ -43,10 +43,15 @@ export default async function AdminPage() {
           id,
           name,
           slug,
+          description,
           gender,
+          category_id,
           price_ngn,
+          compare_at_price_ngn,
+          badge,
           status,
-          product_variants ( id, size, color_name, sku, stock_qty )
+          product_variants ( id, size, color_name, sku, stock_qty ),
+          product_images ( id, url, alt_text, sort_order )
         `
         )
         .order("created_at", { ascending: false }),
