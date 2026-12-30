@@ -148,30 +148,29 @@ export function HeroSection() {
             <path d="M235,20 A170,170 0 0,1 235,340 Z" fill="url(#gold-hatch)" />
           </svg>
 
-          {/* PLACEHOLDER: Replace with transparent WebP 3-person cutout photo group */}
-          <div className="absolute bottom-0 left-1/2 flex h-[230px] w-[280px] -translate-x-1/2 flex-col items-center justify-end md:h-[350px] md:w-[440px]">
-            <div className="flex h-[88%] w-full items-end justify-center gap-2">
-              <div className="h-[78%] w-[30%] rounded-t-full border border-white/15 bg-surface/90 p-2 text-center">
-                <span className="mt-6 block text-[9px] uppercase tracking-widest text-muted">
-                  PLACEHOLDER
-                </span>
-                <span className="mt-1 block text-[10px] font-medium text-ink">Women&apos;s Look</span>
-              </div>
-              <div className="h-[96%] w-[36%] rounded-t-full border border-accent/40 bg-[#1B1B1B] p-2 text-center shadow-2xl">
-                <span className="mt-8 block text-[9px] uppercase tracking-widest text-accent">
-                  PLACEHOLDER
-                </span>
-                <span className="mt-1 block text-[11px] font-semibold text-ink">
-                  Center Model Group
-                </span>
-              </div>
-              <div className="h-[82%] w-[30%] rounded-t-full border border-white/15 bg-surface/90 p-2 text-center">
-                <span className="mt-6 block text-[9px] uppercase tracking-widest text-muted">
-                  PLACEHOLDER
-                </span>
-                <span className="mt-1 block text-[10px] font-medium text-ink">Men&apos;s Look</span>
-              </div>
-            </div>
+          {/* Model Cutout Group (transparent WebP copies, originals untouched) */}
+          <div className="pointer-events-none absolute bottom-0 left-1/2 flex h-[285px] w-[350px] -translate-x-1/2 items-end justify-center md:h-[395px] md:w-[540px]">
+            {/* Left: Female model wearing ENIÈ Beyond Ordinary Ribbed Tank Top */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero/hero-female-tank.webp"
+              alt="Model wearing ENIÈ Beyond Ordinary Ribbed Tank Top"
+              className="relative z-10 -mr-10 h-[78%] w-auto select-none object-contain object-bottom drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] md:-mr-16 md:h-[82%]"
+            />
+            {/* Center: Male model wearing ENIÈ Beyond Ordinary Black T-Shirt */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero/hero-male-black-tee.webp"
+              alt="Model wearing ENIÈ Beyond Ordinary T-Shirt in Black"
+              className="relative z-20 h-[96%] w-auto select-none object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.55)] md:h-[100%]"
+            />
+            {/* Right: Female model wearing ENIÈ Beyond Ordinary Black T-Shirt */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero/hero-female-black-tee.webp"
+              alt="Model wearing ENIÈ Beyond Ordinary T-Shirt in Black"
+              className="relative z-10 -ml-12 h-[78%] w-auto select-none object-contain object-bottom drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] md:-ml-20 md:h-[82%]"
+            />
           </div>
         </div>
 

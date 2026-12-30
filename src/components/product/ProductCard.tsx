@@ -64,12 +64,11 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <Link href={`/products/${product.slug}`} className="block h-full w-full">
           {primaryImage ? (
-            // PLACEHOLDER-friendly img element until Supabase Storage assets are uploaded
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={primaryImage.url}
               alt={primaryImage.alt_text || product.name}
-              className="h-full w-full object-cover transition-transform duration-300 md:group-hover:scale-[1.04]"
+              className="h-full w-full object-cover object-top transition-transform duration-300 md:group-hover:scale-[1.04]"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-[#EAEAEA] to-[#D8D8D8] p-4 text-center transition-transform duration-300 md:group-hover:scale-[1.04]">

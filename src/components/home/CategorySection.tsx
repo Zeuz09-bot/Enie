@@ -57,8 +57,16 @@ export function CategorySection({ categories }: CategorySectionProps) {
           </Link>
         </div>
 
-        {/* 6-col desktop, horizontal snap scroll on mobile */}
-        <div className="no-scrollbar mt-4 flex snap-x snap-mandatory gap-[14px] overflow-x-auto pb-1 md:grid md:grid-cols-3 md:overflow-visible lg:grid-cols-6">
+        {/* Responsive grid: balanced for both small launch catalogs and full 6-category rows */}
+        <div
+          className={`mt-4 grid gap-[14px] ${
+            visible.length <= 2
+              ? "grid-cols-2 md:max-w-2xl"
+              : visible.length <= 4
+                ? "grid-cols-2 md:grid-cols-4"
+                : "no-scrollbar flex snap-x snap-mandatory overflow-x-auto pb-1 md:grid md:grid-cols-3 md:overflow-visible lg:grid-cols-6"
+          }`}
+        >
           {visible.map((category) => {
             const Icon = getCategoryIcon(category.icon_name);
             const href =
@@ -72,21 +80,21 @@ export function CategorySection({ categories }: CategorySectionProps) {
               <Link
                 key={category.id}
                 href={href}
-                className="group relative h-[146px] min-w-[42%] shrink-0 snap-start overflow-hidden rounded-card border border-white/15 bg-surface md:min-w-0"
+                className={`group relative overflow-hidden rounded-card border border-white/15 bg-surface ${
+                  visible.length <= 2
+                    ? "h-[220px] md:h-[260px]"
+                    : "h-[146px] min-w-[42%] shrink-0 snap-start md:min-w-0"
+                }`}
               >
                 {category.image_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={category.image_url}
                     alt={category.name}
-                    className="h-full w-full object-cover transition-transform duration-300 md:group-hover:scale-[1.04]"
+                    className="h-full w-full object-cover object-top transition-transform duration-300 md:group-hover:scale-[1.04]"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-start justify-center bg-gradient-to-br from-[#232323] to-[#121212] pt-3">
-                    <span className="text-[9px] uppercase tracking-widest text-muted/60">
-                      PLACEHOLDER
-                    </span>
-                  </div>
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#232323] to-[#121212]" />
                 )}
 
                 {/* Bottom dark gradient */}

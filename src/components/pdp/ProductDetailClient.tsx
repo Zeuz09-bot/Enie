@@ -76,7 +76,7 @@ export function ProductDetailClient({ product }: { product: ProductRecord }) {
             <img
               src={images[selectedImageIdx].url}
               alt={images[selectedImageIdx].alt_text || product.name}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-[#181818] p-6 text-center">
@@ -103,7 +103,7 @@ export function ProductDetailClient({ product }: { product: ProductRecord }) {
                 <img
                   src={img.url}
                   alt={img.alt_text || `${product.name} view ${idx + 1}`}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               </button>
             ))}

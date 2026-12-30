@@ -31,13 +31,21 @@ export function LatestDropsSection({ products }: LatestDropsSectionProps) {
           </Link>
         </div>
 
-        {/* 6-col desktop, 3-col tablet, 2-col mobile */}
+        {/* Balanced responsive grid */}
         {products.length === 0 ? (
           <div className="mt-4 rounded-card border border-border bg-surface p-8 text-center text-sm text-muted">
             New drops are being prepared. Check back shortly or message us on WhatsApp.
           </div>
         ) : (
-          <div className="mt-4 grid grid-cols-2 gap-[14px] md:grid-cols-3 lg:grid-cols-6">
+          <div
+            className={`mt-4 grid gap-[14px] ${
+              products.length <= 2
+                ? "grid-cols-2 md:max-w-xl"
+                : products.length <= 4
+                  ? "grid-cols-2 md:grid-cols-4"
+                  : "grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
+            }`}
+          >
             {products.slice(0, 6).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

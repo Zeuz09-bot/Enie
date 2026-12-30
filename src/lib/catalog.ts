@@ -1,4 +1,5 @@
 import { createPublicClient } from "@/lib/supabase/public";
+import { getConfiguredPriceNgn } from "@/config/pricing";
 
 export type GenderScope = "men" | "women" | "unisex";
 
@@ -113,7 +114,10 @@ export async function getActiveProducts(options: GetProductsOptions = {}): Promi
     const { data, error } = await query;
     if (error || !data) return [];
 
-    let products = data as unknown as ProductRecord[];
+    let products = (data as unknown as ProductRecord[]).map((p) => ({
+      ...p,
+      price_ngn: getConfiguredPriceNgn(p.slug, p.price_ngn),
+    }));
     if (options.categorySlug && options.categorySlug !== "all") {
       products = products.filter((p) => p.categories?.slug === options.categorySlug);
     }
@@ -151,7 +155,11 @@ export async function getProductBySlug(slug: string): Promise<ProductRecord | nu
       .single();
 
     if (error || !data) return null;
-    return data as unknown as ProductRecord;
+    const product = data as unknown as ProductRecord;
+    return {
+      ...product,
+      price_ngn: getConfiguredPriceNgn(product.slug, product.price_ngn),
+    };
   } catch {
     return null;
   }
